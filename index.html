@@ -41,7 +41,7 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: transparent;
       color: var(--ink);
-      padding-bottom: 104px;
+      padding-bottom: 112px;
       line-height: 1.5;
       transition: color 0.25s ease;
       position: relative;
@@ -216,7 +216,7 @@
       background: linear-gradient(135deg, rgba(224,78,42,0.14), rgba(245,158,11,0.18));
     }
 
-    .search-wrap { flex: 1; min-width: 260px; position: relative; }
+    .search-wrap { flex: 1; min-width: 240px; position: relative; }
     .search-box {
       display: flex; align-items: center; gap: 8px;
       background: var(--input-bg); border: 1.5px solid var(--border);
@@ -360,7 +360,7 @@
 
     .cart-bar {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      width: min(700px, 92vw); background: #0F172A; color: #fff;
+      width: min(620px, 90vw); background: #0F172A; color: #fff;
       border: 1px solid rgba(255,255,255,0.16);
       padding: 14px 22px; border-radius: 18px; display: none;
       justify-content: space-between; align-items: center; z-index: 200;
@@ -373,6 +373,68 @@
     }
     .btn-primary:hover { filter: brightness(1.06); }
 
+    /* =====================================================================
+       FLOATING CHATBOT WIDGET
+       ===================================================================== */
+    .chat-fab {
+      position: fixed; bottom: 20px; right: 22px; z-index: 240;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--saffron));
+      color: #fff; border: 2px solid rgba(255,255,255,0.35);
+      box-shadow: var(--shadow-lg); font-size: 1.45rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .chat-fab:hover { transform: scale(1.07); }
+
+    .chat-panel {
+      position: fixed; bottom: 88px; right: 22px; z-index: 260;
+      width: min(370px, 92vw); height: 470px;
+      background: var(--surface-strong); color: var(--ink);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, var(--terracotta), var(--saffron));
+      color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-messages {
+      flex: 1; padding: 14px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem;
+    }
+    .msg-bot {
+      align-self: flex-start; max-width: 86%;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 13px; border-radius: 14px 14px 14px 4px;
+    }
+    .msg-user {
+      align-self: flex-end; max-width: 86%;
+      background: var(--terracotta); color: #fff;
+      padding: 10px 13px; border-radius: 14px 14px 4px 14px; font-weight: 600;
+    }
+    .chat-prompts {
+      display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 8px;
+    }
+    .chat-prompt-chip {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+    }
+    .chat-prompt-chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .chat-input-row {
+      display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .chat-input-row input {
+      flex: 1; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--input-bg);
+      color: var(--ink); font-size: 0.86rem; outline: none;
+    }
+
+    /* Modals */
     .backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
       z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px;
@@ -383,6 +445,19 @@
       border: 1px solid var(--border);
       width: min(620px, 96vw); border-radius: 22px;
       padding: 24px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    }
+    .logo-option-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px;
+    }
+    .logo-choice {
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 10px;
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; transition: 0.2s;
+    }
+    .logo-choice:hover, .logo-choice.selected {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(224, 78, 42, 0.16);
     }
     .tracker-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -409,23 +484,45 @@
 </head>
 <body>
 
+  <!-- Shared SVG Logo Definitions (3 Designs: Pin Z, Cloche Z, Neo Z) -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="zwGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E04E2A"/>
+        <stop offset="100%" stop-color="#F59E0B"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Design 1: Courier Pin "Z" -->
+    <g id="logo-pin">
+      <path d="M32 4C18.7 4 8 14.5 8 27.5C8 44.5 32 60 32 60C32 60 56 44.5 56 27.5C56 14.5 45.3 4 32 4Z" fill="url(#zwGrad)"/>
+      <circle cx="32" cy="27" r="16" fill="#0F172A"/>
+      <path d="M24 20H40L25 34H40" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Design 2: Gourmet Cloche "Z" -->
+    <g id="logo-cloche">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#zwGrad)"/>
+      <path d="M16 38C16 27.5 23.2 20 32 20C40.8 20 48 27.5 48 38H16Z" fill="#0F172A"/>
+      <circle cx="32" cy="17" r="3" fill="#0F172A"/>
+      <rect x="13" y="40" width="38" height="4" rx="2" fill="#0F172A"/>
+      <path d="M27 26.5H37L27.5 34.5H37" stroke="#FEF08A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Design 3: Neo Squircle "Z" -->
+    <g id="logo-neo">
+      <rect x="4" y="4" width="56" height="56" rx="18" fill="#0F172A" stroke="url(#zwGrad)" stroke-width="3"/>
+      <path d="M20 20H44L21 44H44" stroke="url(#zwGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="45" cy="19" r="3.5" fill="#16A34A"/>
+    </g>
+  </svg>
+
   <!-- Immersive Cinematic Intro Screen -->
   <div id="introOverlay">
     <button class="skip-intro-btn" type="button" onclick="dismissIntro()">Skip Intro ›</button>
     <div class="intro-aura"></div>
-    <svg class="intro-logo" width="116" height="116" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="18" fill="#141416" stroke="rgba(245,158,11,0.55)" stroke-width="1.5"/>
-      <defs>
-        <linearGradient id="introGradA" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#E04E2A"/><stop offset="100%" stop-color="#F59E0B"/>
-        </linearGradient>
-        <linearGradient id="introGradB" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B93818"/>
-        </linearGradient>
-      </defs>
-      <polygon points="15,14 49,14 43,23 15,23" fill="url(#introGradA)"/>
-      <polygon points="49,14 23,50 15,43 41,14" fill="url(#introGradB)"/>
-      <polygon points="15,42 49,42 49,50 15,50" fill="url(#introGradA)"/>
+    <svg class="intro-logo" width="112" height="112" viewBox="0 0 64 64">
+      <use id="introLogoUse" href="#logo-pin"></use>
     </svg>
     <div class="intro-title">ZWIGATO</div>
     <div class="intro-sub">New Delhi Hyperlocal Delivery</div>
@@ -448,22 +545,15 @@
   <header>
     <div class="nav-inner">
       <a class="brand" href="#">
-        <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="16" fill="#141416"/>
-          <defs>
-            <linearGradient id="navGradA" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#E04E2A"/><stop offset="100%" stop-color="#F59E0B"/>
-            </linearGradient>
-            <linearGradient id="navGradB" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B93818"/>
-            </linearGradient>
-          </defs>
-          <polygon points="15,14 49,14 43,23 15,23" fill="url(#navGradA)"/>
-          <polygon points="49,14 23,50 15,43 41,14" fill="url(#navGradB)"/>
-          <polygon points="15,42 49,42 49,50 15,50" fill="url(#navGradA)"/>
+        <svg width="40" height="40" viewBox="0 0 64 64">
+          <use id="headerLogoUse" href="#logo-pin"></use>
         </svg>
         <span class="brand-name">Zwigato</span>
       </a>
+
+      <button class="pill" type="button" onclick="openModal('logoModal')" title="Switch between Zwigato logo designs">
+        🎨 Logo
+      </button>
 
       <button id="weatherPill" class="pill weather-pill" type="button" onclick="cycleWeatherDemo()" title="Live New Delhi Weather (Click to preview weather modes)">
         🌤️ New Delhi: Syncing...
@@ -535,6 +625,7 @@
     <section id="restaurantGrid" class="grid"></section>
   </main>
 
+  <!-- Sticky Cart Bar -->
   <div id="cartBar" class="cart-bar">
     <div>
       <div id="cartSummary" style="font-weight:800;">0 Items • ₹0</div>
@@ -543,6 +634,64 @@
     <button class="btn-primary" type="button" onclick="openCheckout()">Review Order &amp; Track →</button>
   </div>
 
+  <!-- Floating Zwigato Concierge Chatbot -->
+  <button class="chat-fab" type="button" onclick="toggleChat()" title="Chat with Zwigato Delhi Assistant">💬</button>
+
+  <div id="chatPanel" class="chat-panel">
+    <div class="chat-header">
+      <div>
+        <div style="font-weight:800;font-size:0.95rem;">Zwigato Delhi Concierge</div>
+        <div style="font-size:0.72rem;opacity:0.9;">Ask about burgers, pizza, veg, offers &amp; Delhi spots</div>
+      </div>
+      <button type="button" onclick="toggleChat()" style="border:none;background:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      <div class="msg-bot">
+        Namaste! Looking for something specific across New Delhi today? Ask me about <strong>burgers</strong>, <strong>pizzas</strong>, <strong>Old Delhi classics</strong>, or promo code <strong>ZWIGATO50</strong>.
+      </div>
+    </div>
+
+    <div class="chat-prompts">
+      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Best burgers in Delhi')">🍔 Burgers</button>
+      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Where can I get pizza?')">🍕 Pizza</button>
+      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Old Delhi specialties')">🕌 Old Delhi</button>
+      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Promo code & delivery')">🎟️ Offers</button>
+    </div>
+
+    <div class="chat-input-row">
+      <input id="chatInput" type="text" placeholder="Ask Zwigato assistant..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn-primary" type="button" style="padding:8px 14px;" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <!-- Logo Design Picker Modal -->
+  <div id="logoModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="font-family:'Fraunces',Georgia,serif;">Choose Zwigato Logo Design</h2>
+        <button type="button" onclick="closeModal('logoModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);">Select a logo style to apply immediately across the navigation bar and intro screen.</p>
+
+      <div class="logo-option-grid">
+        <button id="choice-pin" class="logo-choice selected" type="button" onclick="setLogoDesign('pin')">
+          <svg width="56" height="56" viewBox="0 0 64 64"><use href="#logo-pin"></use></svg>
+          <span>1. Courier Pin "Z"</span>
+        </button>
+        <button id="choice-cloche" class="logo-choice" type="button" onclick="setLogoDesign('cloche')">
+          <svg width="56" height="56" viewBox="0 0 64 64"><use href="#logo-cloche"></use></svg>
+          <span>2. Gourmet Cloche "Z"</span>
+        </button>
+        <button id="choice-neo" class="logo-choice" type="button" onclick="setLogoDesign('neo')">
+          <svg width="56" height="56" viewBox="0 0 64 64"><use href="#logo-neo"></use></svg>
+          <span>3. Neo Squircle "Z"</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
   <div id="checkoutModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -558,6 +707,7 @@
     </div>
   </div>
 
+  <!-- Login Modal -->
   <div id="authModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -572,6 +722,72 @@
   </div>
 
   <script>
+    function setLogoDesign(style) {
+      const targetHref = `#logo-${style}`;
+      const hUse = document.getElementById('headerLogoUse');
+      const iUse = document.getElementById('introLogoUse');
+      if (hUse) hUse.setAttribute('href', targetHref);
+      if (iUse) iUse.setAttribute('href', targetHref);
+      document.querySelectorAll('.logo-choice').forEach(btn => btn.classList.remove('selected'));
+      const activeChoice = document.getElementById(`choice-${style}`);
+      if (activeChoice) activeChoice.classList.add('selected');
+    }
+
+    function toggleChat() {
+      const p = document.getElementById('chatPanel');
+      if (!p) return;
+      p.style.display = p.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function appendChatMsg(text, sender) {
+      const box = document.getElementById('chatMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = sender === 'user' ? 'msg-user' : 'msg-bot';
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function replyToChat(q) {
+      const low = q.toLowerCase();
+      if (low.includes('burger') || low.includes('whopper') || low.includes('zinger')) {
+        quickSearch('Burger');
+        return 'Filtered to burger spots across Delhi—including <strong>Burger King</strong>, <strong>McDonald\'s</strong>, and <strong>KFC</strong>!';
+      }
+      if (low.includes('pizza')) {
+        quickSearch('Pizza');
+        return 'Showing pizza favorites from <strong>Pizza Hut</strong>, <strong>Domino\'s Pizza</strong>, and <strong>The Big Chill Cafe</strong>!';
+      }
+      if (low.includes('old delhi') || low.includes('nihari') || low.includes('parantha')) {
+        filterArea('Old Delhi');
+        return 'Switched to <strong>Old Delhi</strong> featuring <strong>Karim\'s — Jama Masjid</strong> and <strong>Pt. Gaya Prasad Paranthe Wale</strong>.';
+      }
+      if (low.includes('veg') || low.includes('healthy')) {
+        return 'Use the <strong>Pure Veg</strong> or <strong>Healthy</strong> buttons in the top bar to filter dishes instantly, or ask me for <em>Dosa</em> or <em>Biryani</em>.';
+      }
+      if (low.includes('offer') || low.includes('promo') || low.includes('delivery') || low.includes('weather')) {
+        return `Apply code <strong>ZWIGATO50</strong> at checkout for up to ₹100 off. Live New Delhi weather is currently <strong>${WeatherEngine.temp}°C (${WeatherEngine.label})</strong>.`;
+      }
+      quickSearch(q);
+      return `I searched New Delhi restaurants for "<strong>${q}</strong>" and updated your feed!`;
+    }
+
+    function sendChatPrompt(promptText) {
+      appendChatMsg(promptText, 'user');
+      setTimeout(() => appendChatMsg(replyToChat(promptText), 'bot'), 220);
+    }
+
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      appendChatMsg(text, 'user');
+      setTimeout(() => appendChatMsg(replyToChat(text), 'bot'), 220);
+    }
+
     const WeatherEngine = {
       mode: 'clear_night',
       temp: 16,
