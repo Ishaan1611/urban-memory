@@ -1,18 +1,15 @@
 /**
- * ZWIGATO — C++17 Data Structures & Algorithms Engine
+ * ZWIGATO (DELHI EDITION) — C++17 Data Structures & Algorithms Engine
  *
- * Implements:
+ * DSA Implemented:
  *  1. Hash Table (Separate Chaining) -> User Auth
- *  2. Trie (Prefix Tree)              -> Prefix Dish/Cuisine Search
+ *  2. Trie (Prefix Tree)              -> Delhi Dish & Restaurant Search
  *  3. Singly Linked List              -> Dynamic Shopping Cart
  *  4. Stack (LIFO)                    -> Recent Search History
- *  5. Queue (FIFO)                    -> Live Order Dispatch Pipeline
- *  6. Min-Heap (Priority Queue)       -> Nearest Rider Assignment
- *  7. Weighted Graph + Dijkstra       -> Pantnagar Shortest Delivery Route
+ *  5. Queue (FIFO)                    -> Live Kitchen Order Pipeline
+ *  6. Min-Heap (Priority Queue)       -> Nearest Delhi Rider Assignment
+ *  7. Weighted Graph + Dijkstra       -> Delhi NCR Shortest Delivery Route
  *  8. Merge Sort                      -> O(N log N) Restaurant Ranking
- *
- * Compile to WebAssembly (for browser):
- *   emcc zwigato_dsa.cpp -O2 -s WASM=1 -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","UTF8ToString"]' -o zwigato_dsa.js
  */
 
 #include <string>
@@ -31,9 +28,7 @@
 
 using namespace std;
 
-// ============================================================================
-// 1. HASH TABLE WITH SEPARATE CHAINING (O(1) User Authentication)
-// ============================================================================
+// 1. HASH TABLE WITH SEPARATE CHAINING (User Authentication)
 struct UserNode {
     string email;
     string password;
@@ -80,9 +75,7 @@ public:
     }
 };
 
-// ============================================================================
-// 2. TRIE / PREFIX TREE (O(L) Prefix Autocomplete & Search)
-// ============================================================================
+// 2. TRIE / PREFIX TREE (Prefix Dish & Cuisine Search)
 struct TrieNode {
     TrieNode* children[26];
     vector<int> dishIds;
@@ -137,9 +130,7 @@ public:
     }
 };
 
-// ============================================================================
-// 3. SINGLY LINKED LIST (Dynamic Shopping Cart)
-// ============================================================================
+// 3. SINGLY LINKED LIST (Shopping Cart)
 struct CartNode {
     int dishId;
     string name;
@@ -203,9 +194,7 @@ public:
     }
 };
 
-// ============================================================================
 // 4. STACK (LIFO - Recent Search History)
-// ============================================================================
 class SearchStack {
     static const int MAX_ITEMS = 6;
     string arr[MAX_ITEMS];
@@ -239,9 +228,7 @@ public:
     }
 };
 
-// ============================================================================
-// 5. FIFO QUEUE (Live Kitchen Order Dispatch Pipeline)
-// ============================================================================
+// 5. FIFO QUEUE (Live Kitchen Order Dispatch)
 struct OrderNode {
     string orderId;
     int amount;
@@ -269,15 +256,13 @@ public:
     string serialize() const {
         string out;
         for (OrderNode* c = frontPtr; c; c = c->next) {
-            out += c->orderId + "(₹" + to_string(c->amount) + ")" + (c->next ? " -> " : "");
+            out += c->orderId + "(Rs." + to_string(c->amount) + ")" + (c->next ? " -> " : "");
         }
         return out;
     }
 };
 
-// ============================================================================
-// 6. MIN-HEAP (Priority Queue for Nearest Rider Assignment)
-// ============================================================================
+// 6. MIN-HEAP (Priority Queue for Nearest Delhi Rider)
 struct Rider {
     string name;
     double rating;
@@ -309,9 +294,9 @@ class RiderMinHeap {
 
 public:
     RiderMinHeap() {
-        push({"Rohan Bisht", 4.9, "Hero Splendor+", "UK-06-AW-4821", 0.7});
-        push({"Deepak Joshi", 4.8, "Honda Activa 6G", "UK-06-BK-1934", 1.2});
-        push({"Amit Negi", 4.95, "TVS Raider 125", "UK-06-CD-7702", 1.8});
+        push({"Vikram Rathore", 4.9, "Hero Splendor+", "DL-08-SA-4192", 0.8});
+        push({"Sandeep Verma", 4.85, "Honda Activa 6G", "DL-01-CB-8821", 1.4});
+        push({"Arjun Chauhan", 4.95, "TVS Raider 125", "DL-04-ER-3309", 2.1});
     }
 
     void push(const Rider& r) {
@@ -325,34 +310,32 @@ public:
         h.pop_back();
         if (!h.empty()) siftDown(0);
         Rider nextShift = best;
-        nextShift.distKm += 1.5;
+        nextShift.distKm += 1.6;
         push(nextShift);
         return best;
     }
 };
 
-// ============================================================================
-// 7. WEIGHTED GRAPH + DIJKSTRA'S ALGORITHM (Pantnagar Map Routing)
-// ============================================================================
-class PantnagarGraph {
+// 7. WEIGHTED GRAPH + DIJKSTRA'S ALGORITHM (New Delhi Map Routing)
+class DelhiGraph {
     vector<string> names;
     vector<vector<pair<int, int>>> adj;
 
 public:
-    PantnagarGraph() {
+    DelhiGraph() {
         names = {
-            "GBPUAT Main Gate",     // 0
-            "Phoolbagh Market",     // 1
-            "Nagla Chowk",          // 2
-            "Saraswati Vihar",      // 3
-            "Haldi Campus",         // 4
-            "Tagore Bhawan Hostel"  // 5 (Drop-off)
+            "Chandni Chowk / Jama Masjid", // 0
+            "Connaught Place (CP)",        // 1
+            "Khan Market",                 // 2
+            "Karol Bagh",                  // 3
+            "Hauz Khas / Saket",           // 4
+            "Rohini Sector 11 (Drop-off)"  // 5
         };
         adj.resize(names.size());
-        addRoad(0, 1, 2); addRoad(0, 2, 3);
-        addRoad(1, 3, 2); addRoad(2, 3, 2);
-        addRoad(2, 4, 4); addRoad(3, 5, 2);
-        addRoad(4, 5, 3);
+        addRoad(0, 1, 4); addRoad(0, 3, 5);
+        addRoad(1, 2, 3); addRoad(1, 3, 4);
+        addRoad(2, 4, 7); addRoad(3, 5, 11);
+        addRoad(1, 5, 14); addRoad(4, 5, 18);
     }
 
     void addRoad(int u, int v, int w) {
@@ -372,7 +355,9 @@ public:
                 if (!vis[v] && (u == -1 || dist[v] < dist[u])) u = v;
             if (u == -1 || dist[u] == INT_MAX) break;
             vis[u] = true;
-            for (auto [v, w] : adj[u]) {
+            for (const auto& edge : adj[u]) {
+                int v = edge.first;
+                int w = edge.second;
                 if (dist[u] + w < dist[v]) {
                     dist[v] = dist[u] + w;
                     parent[v] = u;
@@ -391,12 +376,10 @@ public:
     }
 };
 
-// ============================================================================
-// 8. MERGE SORT (O(N log N) Restaurant Ranking)
-// ============================================================================
+// 8. MERGE SORT (O(N log N) Delhi Restaurant Ranking)
 struct RankItem {
     int id;
-    double metric; // rating (descending) or eta (ascending)
+    double metric;
 };
 
 void mergeArrays(vector<RankItem>& a, int l, int m, int r, bool ascending) {
@@ -420,18 +403,16 @@ void mergeSortRank(vector<RankItem>& a, int l, int r, bool ascending) {
     mergeArrays(a, l, m, r, ascending);
 }
 
-// ============================================================================
-// C-ABI EXPORTS FOR HTML FRAMEWORK (WASM / C++ BRIDGE)
-// ============================================================================
+// C-ABI EXPORTS FOR HTML FRAMEWORK
 static UserHashTable g_users;
 static SearchTrie g_trie;
 static CartLinkedList g_cart;
 static SearchStack g_stack;
 static OrderQueue g_queue;
 static RiderMinHeap g_heap;
-static PantnagarGraph g_graph;
+static DelhiGraph g_graph;
 static string g_retBuffer;
-static int g_orderSeq = 1040;
+static int g_orderSeq = 2080;
 
 EXPORT int cpp_login(const char* email, const char* pass) {
     return g_users.verify(email, pass) ? 1 : 0;
@@ -464,8 +445,8 @@ EXPORT const char* cpp_cart_update(int id, const char* name, int price, int delt
 
 EXPORT const char* cpp_checkout(int sourceNode, int discount) {
     int sub = g_cart.subtotal();
-    int total = max(0, sub - discount + 20);
-    string oid = "ZWG-" + to_string(++g_orderSeq);
+    int total = max(0, sub - discount + 25);
+    string oid = "ZWG-DEL-" + to_string(++g_orderSeq);
     g_queue.enqueue(oid, total);
     g_cart.clear();
 
