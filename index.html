@@ -49,7 +49,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-Screen Real-Time Weather Background */
     #weatherScene {
       position: fixed; inset: 0; z-index: -3; pointer-events: none;
       transition: background 1.2s ease;
@@ -63,13 +62,12 @@
       position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;
     }
 
-    /* Cinematic Folded-Ribbon Z Splash */
     #splash {
       position: fixed; inset: 0; background: #05070C; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       transition: opacity 0.45s ease;
     }
-    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash.hide { opacity: 0; pointer-events: none; visibility: hidden; }
     .nf-ribbon { animation: ribbonPop 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes ribbonPop {
       0% { transform: scale(0.72) rotate(-4deg); opacity: 0; }
@@ -83,7 +81,6 @@
       padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600;
     }
 
-    /* Frosted Sticky Navigation */
     header {
       position: sticky; top: 0; z-index: 150;
       background: var(--nav-bg);
@@ -115,10 +112,7 @@
       background: linear-gradient(135deg, rgba(224,78,42,0.18), rgba(245,158,11,0.22));
     }
 
-    /* Smart Search Container + Instant Autocomplete Dropdown */
-    .search-wrap {
-      flex: 1; min-width: 260px; position: relative;
-    }
+    .search-wrap { flex: 1; min-width: 260px; position: relative; }
     .search-box {
       display: flex; align-items: center; gap: 8px;
       background: var(--input-bg); border: 1.5px solid var(--border);
@@ -153,7 +147,6 @@
 
     main { max-width: 1280px; margin: 0 auto; padding: 22px 20px; }
 
-    /* Immersive Glass Hero Banner */
     .hero {
       background: linear-gradient(135deg, rgba(224, 78, 42, 0.88) 0%, rgba(180, 56, 24, 0.86) 55%, rgba(245, 158, 11, 0.85) 100%);
       color: #fff; border-radius: 24px; padding: 28px 32px; margin-bottom: 20px;
@@ -172,7 +165,6 @@
     }
     .craving-pill:hover { background: #fff; color: var(--terracotta); }
 
-    /* Controls Bar */
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px;
       background: var(--surface); backdrop-filter: blur(16px);
@@ -185,23 +177,14 @@
     }
     .chip.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
 
-    /* Search Result Status Banner */
     #searchBanner {
-      display: none;
-      margin-bottom: 18px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: var(--surface-strong);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid var(--terracotta);
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: none; margin-bottom: 18px; padding: 12px 18px;
+      border-radius: 16px; background: var(--surface-strong);
+      backdrop-filter: blur(14px); border: 1.5px solid var(--terracotta);
+      justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       font-size: 0.9rem;
     }
 
-    /* Restaurant Grid */
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px;
     }
@@ -257,7 +240,6 @@
     }
     .btn-add:hover { background: var(--terracotta); color: #fff; }
 
-    /* Floating Cart Bar */
     .cart-bar {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       width: min(680px, 92vw); background: #111827; color: #fff;
@@ -271,7 +253,6 @@
       padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer;
     }
 
-    /* Modals */
     .backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
       z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px;
@@ -297,14 +278,12 @@
 </head>
 <body>
 
-  <!-- Real-Time New Delhi Weather Sky, Celestial Orb & Particle Canvas -->
   <div id="weatherScene"></div>
   <div id="weatherOrb"></div>
   <canvas id="weatherCanvas"></canvas>
 
-  <!-- Netflix-Style Intro Splash -->
   <div id="splash">
-    <button class="skip-btn" onclick="hideSplash()">Skip Intro ›</button>
+    <button class="skip-btn" type="button" onclick="hideSplash()">Skip Intro ›</button>
     <svg class="nf-ribbon" width="110" height="110" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
       <rect width="64" height="64" rx="16" fill="#18181B" stroke="#E04E2A" stroke-width="1.5"/>
       <defs>
@@ -323,7 +302,6 @@
     <div style="color:#9CA3AF;font-size:0.84rem;margin-top:6px;">New Delhi Edition • Live Weather + Smart Trie Search + C++ DSA</div>
   </div>
 
-  <!-- Sticky Navigation Bar -->
   <header>
     <div class="nav-inner">
       <a class="brand" href="#">
@@ -344,11 +322,10 @@
         <span class="brand-name">Zwigato</span>
       </a>
 
-      <button id="weatherPill" class="pill weather-pill" onclick="cycleWeatherDemo()" title="Live New Delhi Weather (Click to preview weather scenes)">
+      <button id="weatherPill" class="pill weather-pill" type="button" onclick="cycleWeatherDemo()" title="Live New Delhi Weather (Click to preview weather scenes)">
         🌤️ Delhi: Syncing...
       </button>
 
-      <!-- Upgraded Search Bar with Instant Autocomplete Dropdown -->
       <div class="search-wrap" id="searchWrap">
         <div class="search-box">
           <span>🔍</span>
@@ -357,4 +334,927 @@
                  oninput="onSearchInput()"
                  onfocus="onSearchFocus()"
                  onkeydown="if(event.key==='Enter'){ commitSearchToStack(); hideDropdown(); }" />
-          <button onclick="clearSearch
+          <button type="button" onclick="clearSearch()" style="border:none;background:none;cursor:pointer;color:var(--muted);font-weight:700;">✕</button>
+        </div>
+        <div id="searchDropdown" class="search-dropdown"></div>
+      </div>
+
+      <button id="vegBtn" class="pill" type="button" onclick="toggleVeg()">🟢 VEG</button>
+      <button id="healthyBtn" class="pill" type="button" onclick="toggleHealthy()">🥗 HEALTHY</button>
+      <button id="themeBtn" class="pill" type="button" onclick="toggleTheme()">🌙 Dark</button>
+      <button class="pill dsa-btn" type="button" onclick="openDsaModal()">🧠 C++ DSA State</button>
+      <button id="userPill" class="pill" type="button" onclick="openModal('authModal')">👤 ishaanthusoo80@gmail.com</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div style="flex:1;min-width:260px;">
+        <h1>Iconic Flavors Across New Delhi</h1>
+        <p id="weatherBannerText">Syncing live New Delhi weather • Code <strong>ZWIGATO50</strong> for 50% OFF.</p>
+        <div class="quick-cravings">
+          <span style="font-size:0.78rem;opacity:0.9;align-self:center;">Instant Search:</span>
+          <button class="craving-pill" type="button" onclick="quickSearch('Biryani')">🍛 Biryani (3 Places)</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Butter Chicken')">🍗 Butter Chicken (2 Places)</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Dosa')">🥞 Masala Dosa (2 Places)</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Nihari')">🍖 Nihari</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Pasta')">🍝 Pasta</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Parantha')">🫓 Parantha</button>
+        </div>
+      </div>
+      <div style="font-size:2.8rem;">🕌🍛🛵</div>
+    </section>
+
+    <section class="toolbar" id="areaToolbar">
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Area:</span>
+      <button class="chip active" type="button" data-area="ALL" onclick="filterArea('ALL', this)">All Delhi</button>
+      <button class="chip" type="button" data-area="Old Delhi" onclick="filterArea('Old Delhi', this)">Old Delhi</button>
+      <button class="chip" type="button" data-area="Connaught Place" onclick="filterArea('Connaught Place', this)">Connaught Place</button>
+      <button class="chip" type="button" data-area="Khan Market" onclick="filterArea('Khan Market', this)">Khan Market</button>
+      <button class="chip" type="button" data-area="Saket" onclick="filterArea('Saket', this)">Saket</button>
+
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-left:6px;">Merge Sort:</span>
+      <button id="sortRating" class="chip active" type="button" onclick="setSort('rating')">⭐ Top Rated</button>
+      <button id="sortEta" class="chip" type="button" onclick="setSort('eta')">⚡ Fastest ETA</button>
+
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-left:6px;">Recent (Stack):</span>
+      <div id="stackChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </section>
+
+    <div id="searchBanner">
+      <span id="searchBannerText"></span>
+      <div style="display:flex;gap:8px;">
+        <button id="resetFilterHintBtn" class="chip" type="button" style="display:none;" onclick="resetAllFilters()">Reset Area/Veg Filters</button>
+        <button class="chip" type="button" onclick="clearSearch()">Show All Restaurants ✕</button>
+      </div>
+    </div>
+
+    <section id="restaurantGrid" class="grid"></section>
+  </main>
+
+  <div id="cartBar" class="cart-bar">
+    <div>
+      <div id="cartSummary" style="font-weight:800;">0 Items • ₹0</div>
+      <div style="font-size:0.76rem;color:#D1D5DB;">Nodes stored in C++ Singly Linked List</div>
+    </div>
+    <button class="btn-primary" type="button" onclick="openCheckout()">View Cart & Track →</button>
+  </div>
+
+  <div id="checkoutModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-family:'Fraunces',serif;">Cart & Delhi Live Dispatch</h2>
+        <button type="button" onclick="closeModal('checkoutModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <div id="cartList"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <input id="promoCode" placeholder="Promo (ZWIGATO50)" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
+        <button class="btn-primary" type="button" onclick="placeOrder()">Checkout (FIFO Queue)</button>
+      </div>
+      <div id="trackerResult"></div>
+    </div>
+  </div>
+
+  <div id="dsaModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="font-family:'Fraunces',serif;">Live C++ DSA Engine Inspector</h2>
+        <button type="button" onclick="closeModal('dsaModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);">Real-time data structure state synchronized with <code>zwigato_dsa.cpp</code>:</p>
+      <div id="dsaStateDump"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="font-family:'Fraunces',serif;">C++ Hash-Table Login</h2>
+        <button type="button" onclick="closeModal('authModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <input id="emailInput" value="ishaanthusoo80@gmail.com" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
+      <input id="passInput" type="password" value="Ishaan123" style="width:100%;padding:10px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
+      <button class="btn-primary" type="button" style="width:100%;" onclick="doLogin()">Verify via Hash Table</button>
+    </div>
+  </div>
+
+  <script>
+    function hideSplash() {
+      const s = document.getElementById('splash');
+      if (s) {
+        s.classList.add('hide');
+        s.style.opacity = '0';
+        s.style.pointerEvents = 'none';
+        setTimeout(() => { s.style.display = 'none'; }, 350);
+      }
+    }
+    setTimeout(hideSplash, 1200);
+    window.addEventListener('DOMContentLoaded', () => setTimeout(hideSplash, 1300));
+
+    const WeatherEngine = {
+      mode: 'clear_night',
+      temp: 16,
+      wind: 8,
+      label: 'Clear Night',
+      icon: '🌙',
+      particles: [],
+      clouds: [],
+      flashAlpha: 0,
+      demoIndex: 0,
+
+      async fetchDelhiLive() {
+        try {
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=28.6139&longitude=77.2090&current=temperature_2m,is_day,weather_code,wind_speed_10m&timezone=Asia%2FKolkata';
+          const res = await fetch(url);
+          const data = await res.json();
+          const cur = data.current;
+          this.temp = Math.round(cur.temperature_2m);
+          this.wind = Math.round(cur.wind_speed_10m);
+          const code = cur.weather_code;
+          const isDay = cur.is_day === 1;
+
+          if ([95, 96, 99].includes(code)) {
+            this.mode = 'storm'; this.label = 'Thunderstorm'; this.icon = '⛈️';
+          } else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
+            this.mode = 'rain'; this.label = 'Monsoon Rain'; this.icon = '🌧️';
+          } else if ([45, 48, 2, 3].includes(code)) {
+            this.mode = 'haze'; this.label = isDay ? 'Misty / Cloudy' : 'Delhi Winter Mist'; this.icon = '🌫️';
+          } else {
+            this.mode = isDay ? 'clear_day' : 'clear_night';
+            this.label = isDay ? 'Sunny & Clear' : 'Clear Night';
+            this.icon = isDay ? '☀️' : '🌙';
+          }
+        } catch (err) {
+          const hr = new Date().getHours();
+          const isDay = hr >= 6 && hr < 18;
+          this.mode = isDay ? 'clear_day' : 'clear_night';
+          this.label = isDay ? 'Sunny Delhi' : 'Clear Night';
+          this.icon = isDay ? '☀️' : '🌙';
+        }
+        this.applyVisuals();
+      },
+
+      applyVisuals() {
+        const pill = document.getElementById('weatherPill');
+        const banner = document.getElementById('weatherBannerText');
+        const scene = document.getElementById('weatherScene');
+        const orb = document.getElementById('weatherOrb');
+        const isDark = document.body.classList.contains('dark');
+
+        if (pill) pill.textContent = `${this.icon} Delhi ${this.temp}°C • ${this.label} (Switch)`;
+
+        const deliveryNote = (this.mode === 'rain' || this.mode === 'storm')
+          ? 'Rain surge active (+5 mins ETA) • Waterproof thermal bags enabled.'
+          : (this.mode === 'haze')
+          ? 'Delhi fog/mist active • Dijkstra Graph prioritizing wide arterial highways.'
+          : 'Clear skies across New Delhi • Code ZWIGATO50 for 50% OFF.';
+
+        if (banner) banner.innerHTML = `<strong>Live New Delhi Weather (${this.temp}°C, Wind ${this.wind} km/h):</strong> ${deliveryNote}`;
+
+        if (!scene || !orb) return;
+
+        if (this.mode === 'rain' || this.mode === 'storm') {
+          scene.style.background = isDark
+            ? 'linear-gradient(180deg, #090D16 0%, #1E293B 55%, #0F172A 100%)'
+            : 'linear-gradient(180deg, #475569 0%, #94A3B8 55%, #CBD5E1 100%)';
+          orb.style.background = 'radial-gradient(circle, rgba(148,163,184,0.25) 0%, transparent 70%)';
+          orb.style.boxShadow = 'none';
+        } else if (this.mode === 'haze') {
+          scene.style.background = isDark
+            ? 'linear-gradient(180deg, #18181B 0%, #27272A 55%, #111318 100%)'
+            : 'linear-gradient(180deg, #9CA3AF 0%, #D1D5DB 55%, #E5E7EB 100%)';
+          orb.style.background = 'radial-gradient(circle, rgba(255,255,255,0.45) 0%, transparent 70%)';
+          orb.style.boxShadow = 'none';
+        } else if (this.mode === 'clear_night') {
+          scene.style.background = isDark
+            ? 'linear-gradient(180deg, #030712 0%, #0F172A 55%, #1E1B4B 100%)'
+            : 'linear-gradient(180deg, #1E1B4B 0%, #312E81 48%, #E0E7FF 100%)';
+          orb.style.background = 'radial-gradient(circle at 35% 35%, #FEF9C3 0%, #FDE047 45%, rgba(253,224,71,0) 72%)';
+          orb.style.boxShadow = '0 0 90px 25px rgba(253, 224, 71, 0.28)';
+        } else {
+          scene.style.background = isDark
+            ? 'linear-gradient(180deg, #1E1B4B 0%, #7C2D12 55%, #0F172A 100%)'
+            : 'linear-gradient(180deg, #38BDF8 0%, #BAE6FD 52%, #FEF3C7 100%)';
+          orb.style.background = 'radial-gradient(circle, #FEF08A 0%, #F59E0B 50%, rgba(245,158,11,0) 74%)';
+          orb.style.boxShadow = '0 0 120px 40px rgba(251, 191, 36, 0.50)';
+        }
+
+        this.initParticles();
+      },
+
+      initParticles() {
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 720;
+        this.particles = [];
+        this.clouds = [];
+
+        const cloudCount = (this.mode === 'rain' || this.mode === 'storm' || this.mode === 'haze') ? 14 : 7;
+        for (let i = 0; i < cloudCount; i++) {
+          this.clouds.push({
+            x: Math.random() * w,
+            y: Math.random() * (h * 0.65),
+            r: 130 + Math.random() * 170,
+            vx: (0.25 + Math.random() * 0.45) * (this.wind / 10 + 0.5)
+          });
+        }
+
+        if (this.mode === 'rain' || this.mode === 'storm') {
+          const count = this.mode === 'storm' ? 210 : 140;
+          for (let i = 0; i < count; i++) {
+            this.particles.push({
+              x: Math.random() * (w + 120),
+              y: Math.random() * h,
+              len: 18 + Math.random() * 18,
+              speed: 11 + Math.random() * 8
+            });
+          }
+        } else if (this.mode === 'clear_night') {
+          for (let i = 0; i < 110; i++) {
+            this.particles.push({
+              x: Math.random() * w,
+              y: Math.random() * (h * 0.78),
+              r: 1.1 + Math.random() * 2.1,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        } else if (this.mode === 'clear_day') {
+          for (let i = 0; i < 45; i++) {
+            this.particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 2 + Math.random() * 3.5,
+              phase: Math.random() * Math.PI * 2,
+              vy: -0.2 - Math.random() * 0.35
+            });
+          }
+        }
+      },
+
+      startLoop() {
+        const canvas = document.getElementById('weatherCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          this.initParticles();
+        };
+        window.addEventListener('resize', resize);
+        resize();
+
+        const tick = () => {
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          for (const c of this.clouds) {
+            const grad = ctx.createRadialGradient(c.x, c.y, 15, c.x, c.y, c.r);
+            if (this.mode === 'rain' || this.mode === 'storm') {
+              grad.addColorStop(0, 'rgba(30, 41, 59, 0.34)');
+              grad.addColorStop(1, 'rgba(30, 41, 59, 0)');
+            } else if (this.mode === 'haze') {
+              grad.addColorStop(0, 'rgba(226, 232, 240, 0.36)');
+              grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
+            } else {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
+              grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            }
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fill();
+            c.x += c.vx;
+            if (c.x - c.r > w) c.x = -c.r;
+          }
+
+          if (this.mode === 'rain' || this.mode === 'storm') {
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            for (const p of this.particles) {
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x - 3.5, p.y + p.len);
+              p.x -= 2.2;
+              p.y += p.speed;
+              if (p.y > h) { p.y = -24; p.x = Math.random() * (w + 120); }
+            }
+            ctx.stroke();
+
+            if (this.mode === 'storm') {
+              if (Math.random() < 0.008) this.flashAlpha = 0.38;
+              if (this.flashAlpha > 0) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`;
+                ctx.fillRect(0, 0, w, h);
+                this.flashAlpha -= 0.03;
+              }
+            }
+          } else if (this.mode === 'clear_night') {
+            for (const p of this.particles) {
+              p.phase += 0.035;
+              const alpha = 0.35 + 0.55 * Math.sin(p.phase);
+              ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (this.mode === 'clear_day') {
+            for (const p of this.particles) {
+              p.phase += 0.025;
+              const alpha = 0.25 + 0.35 * Math.sin(p.phase);
+              ctx.fillStyle = `rgba(255, 251, 235, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              p.y += p.vy;
+              if (p.y < -10) p.y = h + 10;
+            }
+          }
+
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    };
+
+    function cycleWeatherDemo() {
+      const states = [
+        { mode: 'rain', temp: 21, wind: 22, label: 'Monsoon Rain', icon: '🌧️' },
+        { mode: 'haze', temp: 14, wind: 6, label: 'Delhi Winter Mist', icon: '🌫️' },
+        { mode: 'clear_day', temp: 28, wind: 12, label: 'Sunny Delhi', icon: '☀️' },
+        { mode: 'storm', temp: 19, wind: 32, label: 'Thunderstorm', icon: '⛈️' },
+        { mode: 'clear_night', temp: 16, wind: 8, label: 'Clear Night', icon: '🌙' }
+      ];
+      const next = states[WeatherEngine.demoIndex % states.length];
+      WeatherEngine.demoIndex++;
+      Object.assign(WeatherEngine, next);
+      WeatherEngine.applyVisuals();
+      render();
+    }
+
+    const RESTAURANTS = [
+      { id: 1, name: "Karim's — Jama Masjid", cuisine: "Mughlai, Kebabs, Nihari, Biryani", area: "Old Delhi", location: "Gali Kababian, Jama Masjid", node: 0, rating: 4.9, eta: 28, offer: "Heritage Special",
+        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Moti Mahal Delux", cuisine: "North Indian, Butter Chicken, Tandoori", area: "Connaught Place", location: "Daryaganj / CP Outer Circle", node: 1, rating: 4.8, eta: 24, offer: "50% OFF up to ₹100",
+        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Saravana Bhavan", cuisine: "South Indian, Dosa, Idli, Filter Coffee", area: "Connaught Place", location: "Janpath, Connaught Place", node: 1, rating: 4.8, eta: 20, offer: "Pure Veg Classic",
+        img: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "The Big Chill Cafe", cuisine: "Italian, Pasta, Desserts", area: "Khan Market", location: "Khan Market, Central Delhi", node: 2, rating: 4.9, eta: 26, offer: "Top Rated Delhi",
+        img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Biryani Blues", cuisine: "Hyderabadi Dum Biryani, Kebabs", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.7, eta: 25, offer: "Flat ₹125 OFF",
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, name: "Pt. Gaya Prasad Paranthe Wale", cuisine: "Old Delhi Street Food, Parantha", area: "Old Delhi", location: "Paranthe Wali Gali, Chandni Chowk", node: 0, rating: 4.7, eta: 22, offer: "Meals ₹119",
+        img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, name: "FabCafe by the Lake", cuisine: "Healthy, Millet, Quinoa, Dosa", area: "Saket", location: "Sunder Nursery / South Delhi", node: 4, rating: 4.9, eta: 23, offer: "Guilt-Free Menu",
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Gulati Restaurant", cuisine: "Awadhi, Butter Chicken, Biryani, Paneer", area: "Khan Market", location: "Pandara Road, India Gate", node: 2, rating: 4.9, eta: 27, offer: "Free Gulab Jamun",
+        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const DISHES = [
+      { id: 101, restId: 1, name: "Mutton Burra Kebab & Khamiri Roti", cat: "Mughlai Kebab", price: 349, veg: false, healthy: false, cal: 580 },
+      { id: 102, restId: 1, name: "Old Delhi Mutton Nihari", cat: "Mughlai Nihari", price: 329, veg: false, healthy: false, cal: 610 },
+      { id: 103, restId: 1, name: "Shahi Mughlai Mutton Biryani", cat: "Mughlai Biryani", price: 359, veg: false, healthy: false, cal: 630 },
+      { id: 201, restId: 2, name: "Original Daryaganj Butter Chicken", cat: "North Indian Butter Chicken", price: 369, veg: false, healthy: false, cal: 640 },
+      { id: 202, restId: 2, name: "Dal Makhani & Butter Naan", cat: "North Indian Dal", price: 279, veg: true, healthy: false, cal: 520 },
+      { id: 301, restId: 3, name: "Ghee Roast Masala Dosa & Sambar", cat: "South Indian Dosa", price: 189, veg: true, healthy: true, cal: 340 },
+      { id: 302, restId: 3, name: "Mini Idli Vada Combo + Filter Coffee", cat: "South Indian Healthy", price: 169, veg: true, healthy: true, cal: 290 },
+      { id: 401, restId: 4, name: "Penne Vodka Arrabbiata Pasta", cat: "Italian Pasta", price: 389, veg: true, healthy: false, cal: 540 },
+      { id: 402, restId: 4, name: "Mississippi Mud Pie Slice", cat: "Dessert Cake", price: 249, veg: true, healthy: false, cal: 460 },
+      { id: 501, restId: 5, name: "Subz Nizami Dum Biryani Handi", cat: "Veg Biryani", price: 259, veg: true, healthy: false, cal: 490 },
+      { id: 502, restId: 5, name: "Hyderabadi Chicken Dum Biryani", cat: "Chicken Biryani", price: 299, veg: false, healthy: false, cal: 590 },
+      { id: 601, restId: 6, name: "Rabri & Paneer Stuffed Parantha Thali", cat: "Parantha Paratha Street Food", price: 149, veg: true, healthy: false, cal: 470 },
+      { id: 701, restId: 7, name: "Quinoa Avocado & Roasted Beet Salad", cat: "Healthy Salad", price: 279, veg: true, healthy: true, cal: 250 },
+      { id: 702, restId: 7, name: "Six-Grain Millet Masala Dosa", cat: "Healthy Dosa", price: 229, veg: true, healthy: true, cal: 310 },
+      { id: 801, restId: 8, name: "Gulati Special Butter Chicken", cat: "North Indian Butter Chicken", price: 379, veg: false, healthy: false, cal: 650 },
+      { id: 802, restId: 8, name: "Awadhi Zafrani Dum Biryani", cat: "Awadhi Biryani", price: 339, veg: true, healthy: false, cal: 520 },
+      { id: 803, restId: 8, name: "Shahi Paneer Lababdar & Garlic Naan", cat: "North Indian Paneer", price: 319, veg: true, healthy: false, cal: 530 }
+    ];
+
+    class SmartSearchTrie {
+      constructor() {
+        this.root = { children: {}, dishIds: new Set() };
+        this.vocabulary = new Set();
+      }
+
+      insertToken(word, dishId) {
+        const clean = word.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!clean) return;
+        this.vocabulary.add(clean);
+
+        for (let start = 0; start < clean.length; start++) {
+          let curr = this.root;
+          for (let i = start; i < clean.length; i++) {
+            const ch = clean[i];
+            if (!curr.children[ch]) curr.children[ch] = { children: {}, dishIds: new Set() };
+            curr = curr.children[ch];
+            curr.dishIds.add(dishId);
+          }
+        }
+      }
+
+      indexPhrase(phrase, dishId) {
+        phrase.split(/\s+/).forEach(tok => this.insertToken(tok, dishId));
+      }
+
+      lookupPrefix(token) {
+        const clean = token.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!clean) return new Set();
+        let curr = this.root;
+        for (const ch of clean) {
+          if (!curr.children[ch]) return new Set();
+          curr = curr.children[ch];
+        }
+        return new Set(curr.dishIds);
+      }
+
+      editDistance(a, b) {
+        if (Math.abs(a.length - b.length) > 2) return 99;
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[a.length][b.length];
+      }
+
+      fuzzyMatches(token) {
+        const clean = token.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const ids = new Set();
+        if (clean.length < 3) return ids;
+        const maxDist = clean.length >= 6 ? 2 : 1;
+        this.vocabulary.forEach(vocabWord => {
+          if (this.editDistance(clean, vocabWord) <= maxDist) {
+            this.lookupPrefix(vocabWord).forEach(id => ids.add(id));
+          }
+        });
+        return ids;
+      }
+    }
+
+    const DsaBridge = {
+      trie: new SmartSearchTrie(),
+      cartHead: null,
+      stack: ["Biryani", "Butter Chicken", "Dosa"],
+      queue: [],
+      riders: [
+        { name: "Vikram Rathore", vehicle: "Hero Splendor+", plate: "DL-08-SA-4192", dist: 0.8 },
+        { name: "Sandeep Verma", vehicle: "Honda Activa 6G", plate: "DL-01-CB-8821", dist: 1.4 },
+        { name: "Arjun Chauhan", vehicle: "TVS Raider 125", plate: "DL-04-ER-3309", dist: 2.1 }
+      ],
+      graphNodes: [
+        "Chandni Chowk / Jama Masjid",
+        "Connaught Place (CP)",
+        "Khan Market",
+        "Karol Bagh",
+        "Hauz Khas / Saket",
+        "Rohini Sector 11 (Your Drop-off)"
+      ],
+      graphEdges: [[0,1,4],[0,3,5],[1,2,3],[1,3,4],[2,4,7],[3,5,11],[1,5,14],[4,5,18]],
+      orderSeq: 2080,
+
+      buildTrie() {
+        DISHES.forEach(d => {
+          const rest = RESTAURANTS.find(r => r.id === d.restId);
+          this.trie.indexPhrase(`${d.name} ${d.cat} ${rest ? rest.name + ' ' + rest.cuisine + ' ' + rest.area : ''}`, d.id);
+        });
+      },
+
+      login(email, pass) {
+        return pass === "Ishaan123" && email.includes("@gmail.com");
+      },
+
+      pushStack(term) {
+        const q = term.trim();
+        if (!q) return;
+        this.stack = [q, ...this.stack.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
+      },
+
+      searchSmart(query) {
+        const q = query.trim();
+        if (!q) {
+          return {
+            matchedDishIds: new Set(DISHES.map(d => d.id)),
+            usedFuzzy: false,
+            scoredDishes: []
+          };
+        }
+
+        const tokens = q.split(/\s+/).filter(Boolean);
+        let usedFuzzy = false;
+        let combinedSet = null;
+
+        for (const tok of tokens) {
+          let ids = this.trie.lookupPrefix(tok);
+          if (ids.size === 0) {
+            ids = this.trie.fuzzyMatches(tok);
+            if (ids.size > 0) usedFuzzy = true;
+          }
+          if (combinedSet === null) {
+            combinedSet = ids;
+          } else {
+            const nextSet = new Set();
+            combinedSet.forEach(id => { if (ids.has(id)) nextSet.add(id); });
+            combinedSet = nextSet;
+          }
+        }
+
+        const finalIds = combinedSet || new Set();
+        const lowQ = q.toLowerCase();
+
+        const scoredDishes = DISHES
+          .filter(d => finalIds.has(d.id))
+          .map(d => {
+            const rest = RESTAURANTS.find(r => r.id === d.restId);
+            let score = 1;
+            if (d.name.toLowerCase().includes(lowQ)) score += 10;
+            else if (d.cat.toLowerCase().includes(lowQ)) score += 6;
+            else if (rest && rest.name.toLowerCase().includes(lowQ)) score += 4;
+            return { dish: d, rest, score };
+          })
+          .sort((a, b) => b.score - a.score);
+
+        return { matchedDishIds: finalIds, usedFuzzy, scoredDishes };
+      },
+
+      updateCart(dish, delta) {
+        let curr = this.cartHead, prev = null;
+        while (curr) {
+          if (curr.id === dish.id) {
+            curr.qty += delta;
+            if (curr.qty <= 0) {
+              if (prev) prev.next = curr.next;
+              else this.cartHead = curr.next;
+            }
+            return;
+          }
+          prev = curr; curr = curr.next;
+        }
+        if (delta > 0) {
+          this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead, srcNode: dish.srcNode };
+        }
+      },
+
+      getCartArray() {
+        const out = [];
+        for (let c = this.cartHead; c; c = c.next) out.push(c);
+        return out;
+      },
+
+      dijkstra(src, dest = 5) {
+        const n = this.graphNodes.length;
+        const dist = Array(n).fill(Infinity), parent = Array(n).fill(-1), vis = Array(n).fill(false);
+        dist[src] = 0;
+        for (let i = 0; i < n; i++) {
+          let u = -1;
+          for (let v = 0; v < n; v++) if (!vis[v] && (u === -1 || dist[v] < dist[u])) u = v;
+          if (u === -1) break;
+          vis[u] = true;
+          for (const [a, b, w] of this.graphEdges) {
+            const v = (a === u) ? b : (b === u ? a : -1);
+            if (v !== -1 && dist[u] + w < dist[v]) { dist[v] = dist[u] + w; parent[v] = u; }
+          }
+        }
+        const path = [];
+        for (let at = dest; at !== -1; at = parent[at]) path.push(this.graphNodes[at]);
+        return { km: dist[dest], path: path.reverse() };
+      },
+
+      checkout(srcNode, discount) {
+        const items = this.getCartArray();
+        const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = Math.max(0, sub - discount + 25);
+        const oid = `ZWG-DEL-${++this.orderSeq}`;
+        this.queue.push({ oid, total });
+        this.cartHead = null;
+
+        this.riders.sort((a, b) => a.dist - b.dist);
+        const rider = { ...this.riders[0] };
+        this.riders[0].dist += 1.6;
+
+        const route = this.dijkstra(srcNode, 5);
+        return { oid, total, queuePos: this.queue.length, rider, route };
+      }
+    };
+
+    let ui = { veg: false, healthy: false, sort: 'rating', query: '', area: 'ALL', dark: false };
+
+    function toggleTheme() {
+      ui.dark = !ui.dark;
+      document.body.classList.toggle('dark', ui.dark);
+      document.getElementById('themeBtn').textContent = ui.dark ? '☀️ Light' : '🌙 Dark';
+      WeatherEngine.applyVisuals();
+    }
+
+    function filterArea(area, btn) {
+      ui.area = area;
+      document.querySelectorAll('#areaToolbar .chip[data-area]').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const target = document.querySelector(`#areaToolbar .chip[data-area="${area}"]`);
+        if (target) target.classList.add('active');
+      }
+      render();
+    }
+
+    function resetAllFilters() {
+      ui.veg = false;
+      ui.healthy = false;
+      ui.area = 'ALL';
+      document.getElementById('vegBtn').classList.remove('veg-on');
+      document.getElementById('healthyBtn').classList.remove('healthy-on');
+      filterArea('ALL');
+    }
+
+    function updateDropdown() {
+      const dd = document.getElementById('searchDropdown');
+      const q = ui.query.trim();
+      if (!q) { dd.style.display = 'none'; return; }
+
+      const { scoredDishes, usedFuzzy } = DsaBridge.searchSmart(q);
+      const matchedRestIds = new Set(scoredDishes.map(x => x.rest.id));
+      const matchedRests = RESTAURANTS.filter(r => matchedRestIds.has(r.id));
+
+      if (!scoredDishes.length) {
+        dd.innerHTML = `<div style="padding:14px;font-size:0.86rem;color:var(--muted);">No exact or fuzzy matches for "<strong>${q}</strong>". Try Biryani, Butter Chicken, Dosa, Nihari, or Pasta.</div>`;
+        dd.style.display = 'block';
+        return;
+      }
+
+      let html = '';
+      if (usedFuzzy) {
+        html += `<div style="padding:8px 14px;font-size:0.76rem;background:rgba(245,158,11,0.16);color:var(--ink);">✨ Showing smart spell-corrected matches for "<strong>${q}</strong>"</div>`;
+      }
+
+      html += `<div class="dd-section-title">Dishes Serving "${q}" (${scoredDishes.length})</div>`;
+      html += scoredDishes.slice(0, 6).map(({ dish, rest }) => `
+        <div class="dd-item" onclick="selectSuggestion('${dish.name.replace(/'/g, "\\'")}')">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;">
+              <span class="dot ${dish.veg ? '' : 'nonveg'}"></span>${dish.name}
+            </div>
+            <div style="font-size:0.76rem;color:var(--muted);">at <strong>${rest.name}</strong> • ${rest.area} • ₹${dish.price}</div>
+          </div>
+          <button class="btn-add" type="button" onclick="event.stopPropagation(); addDish(${dish.id}, 1);">+ ADD</button>
+        </div>
+      `).join('');
+
+      html += `<div class="dd-section-title">Delhi Restaurants Serving This (${matchedRests.length})</div>`;
+      html += matchedRests.map(r => `
+        <div class="dd-item" onclick="selectSuggestion('${r.name.replace(/'/g, "\\'")}')">
+          <div>
+            <div style="font-weight:700;font-size:0.86rem;">🏪 ${r.name}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${r.location} • ★ ${r.rating} • ${r.eta} mins</div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:700;color:var(--terracotta);">View →</span>
+        </div>
+      `).join('');
+
+      dd.innerHTML = html;
+      dd.style.display = 'block';
+    }
+
+    function hideDropdown() {
+      const dd = document.getElementById('searchDropdown');
+      if (dd) dd.style.display = 'none';
+    }
+
+    function onSearchFocus() {
+      if (ui.query.trim()) updateDropdown();
+    }
+
+    function selectSuggestion(text) {
+      document.getElementById('searchInput').value = text;
+      ui.query = text;
+      DsaBridge.pushStack(text);
+      hideDropdown();
+      render();
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('searchWrap');
+      if (wrap && !wrap.contains(e.target)) hideDropdown();
+    });
+
+    function render() {
+      const hasQuery = ui.query.trim().length > 0;
+      const { matchedDishIds, usedFuzzy } = DsaBridge.searchSmart(ui.query);
+
+      document.getElementById('stackChips').innerHTML = DsaBridge.stack
+        .map(s => `<button class="chip" type="button" onclick="quickSearch('${s}')">${s}</button>`).join('');
+
+      const filteredRest = RESTAURANTS.filter(r => ui.area === 'ALL' || r.area === ui.area);
+      const sorted = [...filteredRest].sort((a, b) => ui.sort === 'eta' ? a.eta - b.eta : b.rating - a.rating);
+      const grid = document.getElementById('restaurantGrid');
+
+      let matchingRestaurantsCount = 0;
+
+      const cardsHtml = sorted.map(r => {
+        const menu = DISHES.filter(d => {
+          if (d.restId !== r.id) return false;
+          if (ui.veg && !d.veg) return false;
+          if (ui.healthy && !d.healthy) return false;
+          if (hasQuery && !matchedDishIds.has(d.id)) return false;
+          return true;
+        });
+
+        if (!menu.length) return '';
+        matchingRestaurantsCount++;
+
+        const weatherExtraEta = (WeatherEngine.mode === 'rain' || WeatherEngine.mode === 'storm') ? 5 : 0;
+
+        return `
+          <article class="card">
+            <div class="cover">
+              <img src="${r.img}" alt="${r.name}" />
+              <div class="scrim">
+                <span style="font-weight:700;font-size:0.82rem;">⚡ ${r.eta + weatherExtraEta} mins</span>
+                <span style="background:var(--terracotta);padding:3px 9px;border-radius:8px;font-size:0.75rem;font-weight:700;">${r.offer}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:1.1rem;">${r.name}</h3>
+                <span class="rating">★ ${r.rating.toFixed(1)}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">${r.cuisine} • 📍 ${r.location}</div>
+              ${menu.map(d => `
+                <div class="dish-row ${hasQuery ? 'match-highlight' : ''}">
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem;">
+                      <span class="dot ${d.veg ? '' : 'nonveg'}"></span>${d.name}
+                    </div>
+                    <div style="font-size:0.82rem;margin-top:3px;">
+                      <strong>₹${d.price}</strong>
+                      ${d.healthy ? `<span class="tag-healthy">🥗 ${d.cal} kcal</span>` : ''}
+                    </div>
+                  </div>
+                  <button class="btn-add" type="button" onclick="addDish(${d.id}, 1)">+ ADD</button>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const searchBanner = document.getElementById('searchBanner');
+      const resetHint = document.getElementById('resetFilterHintBtn');
+      const hasExtraFilters = ui.veg || ui.healthy || ui.area !== 'ALL';
+
+      if (hasQuery) {
+        searchBanner.style.display = 'flex';
+        resetHint.style.display = (hasExtraFilters && matchingRestaurantsCount === 0) ? 'inline-block' : 'none';
+        document.getElementById('searchBannerText').innerHTML = matchingRestaurantsCount > 0
+          ? `🔍 Showing <strong>${matchingRestaurantsCount}</strong> Delhi restaurant(s) serving <strong>"${ui.query.trim()}"</strong> ${usedFuzzy ? '(Fuzzy Spelling Match)' : '(Prefix Trie Match)'}`
+          : `No restaurants match <strong>"${ui.query.trim()}"</strong>${hasExtraFilters ? ' under your active Area/Veg filter' : ''}.`;
+      } else {
+        searchBanner.style.display = 'none';
+      }
+
+      grid.innerHTML = cardsHtml || `
+        <div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--surface);border-radius:20px;border:1px solid var(--border);">
+          <div style="font-size:2rem;margin-bottom:8px;">🍽️</div>
+          <h3>No matching dishes found</h3>
+          <p style="color:var(--muted);margin:6px 0 14px;">Reset active filters or search another Delhi specialty.</p>
+          <button class="btn-primary" type="button" onclick="resetAllFilters(); clearSearch();">Show All Delhi Restaurants</button>
+        </div>
+      `;
+    }
+
+    function onSearchInput() {
+      ui.query = document.getElementById('searchInput').value;
+      updateDropdown();
+      render();
+    }
+
+    function commitSearchToStack() {
+      if (ui.query.trim()) {
+        DsaBridge.pushStack(ui.query.trim());
+        render();
+      }
+    }
+
+    function quickSearch(term) {
+      ui.veg = false;
+      ui.healthy = false;
+      ui.area = 'ALL';
+      document.getElementById('vegBtn').classList.remove('veg-on');
+      document.getElementById('healthyBtn').classList.remove('healthy-on');
+      document.querySelectorAll('#areaToolbar .chip[data-area]').forEach(c => c.classList.remove('active'));
+      const allBtn = document.querySelector('#areaToolbar .chip[data-area="ALL"]');
+      if (allBtn) allBtn.classList.add('active');
+
+      document.getElementById('searchInput').value = term;
+      ui.query = term;
+      DsaBridge.pushStack(term);
+      hideDropdown();
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      ui.query = '';
+      hideDropdown();
+      render();
+    }
+
+    function toggleVeg() { ui.veg = !ui.veg; document.getElementById('vegBtn').classList.toggle('veg-on', ui.veg); render(); }
+    function toggleHealthy() { ui.healthy = !ui.healthy; document.getElementById('healthyBtn').classList.toggle('healthy-on', ui.healthy); render(); }
+    function setSort(mode) {
+      ui.sort = mode;
+      document.getElementById('sortRating').classList.toggle('active', mode === 'rating');
+      document.getElementById('sortEta').classList.toggle('active', mode === 'eta');
+      render();
+    }
+
+    function addDish(id, delta) {
+      const dish = DISHES.find(d => d.id === id);
+      if (!dish) return;
+      const rest = RESTAURANTS.find(r => r.id === dish.restId);
+      DsaBridge.updateCart({ ...dish, srcNode: rest ? rest.node : 1 }, delta);
+      refreshCartUI();
+    }
+
+    function refreshCartUI() {
+      const items = DsaBridge.getCartArray();
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const bar = document.getElementById('cartBar');
+      bar.style.display = count > 0 ? 'flex' : 'none';
+      document.getElementById('cartSummary').textContent = `${count} Item(s) • ₹${sub}`;
+
+      document.getElementById('cartList').innerHTML = items.length
+        ? items.map(i => `
+            <div class="dish-row">
+              <div><strong>${i.name}</strong> × ${i.qty}</div>
+              <div>
+                <button class="btn-add" type="button" onclick="addDish(${i.id}, -1)">−</button>
+                <span style="margin:0 8px;font-weight:700;">₹${i.price * i.qty}</span>
+                <button class="btn-add" type="button" onclick="addDish(${i.id}, 1)">+</button>
+              </div>
+            </div>
+          `).join('') + `<div style="margin-top:10px;font-weight:800;">Subtotal: ₹${sub}</div>`
+        : '<p style="color:var(--muted);">Cart Linked List is empty.</p>';
+    }
+
+    function openCheckout() { refreshCartUI(); openModal('checkoutModal'); }
+
+    function placeOrder() {
+      const items = DsaBridge.getCartArray();
+      if (!items.length) return alert('Add items to your cart first!');
+      const srcNode = items[0].srcNode ?? 1;
+      const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const promo = document.getElementById('promoCode').value.trim().toUpperCase();
+      const disc = promo === 'ZWIGATO50' ? Math.min(100, Math.floor(sub / 2)) : 0;
+
+      const res = DsaBridge.checkout(srcNode, disc);
+      refreshCartUI();
+
+      document.getElementById('trackerResult').innerHTML = `
+        <div class="tracker-card">
+          <div style="color:var(--coriander);font-weight:800;">✅ Order #${res.oid} Queued (FIFO Pos #${res.queuePos})</div>
+          <div style="font-size:0.86rem;margin-top:6px;"><strong>Total Paid:</strong> ₹${res.total} (incl. ₹25 Delhi delivery)</div>
+          <div style="font-size:0.86rem;margin-top:6px;"><strong>Min-Heap Rider:</strong> 🛵 ${res.rider.name} (${res.rider.vehicle} • ${res.rider.plate})</div>
+          <div style="font-size:0.84rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+            <strong>Dijkstra Shortest Delhi Route (${res.route.km} km):</strong><br>
+            ${res.route.path.join(' → ')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openDsaModal() {
+      const llNodes = DsaBridge.getCartArray().map(n => `[${n.name} (x${n.qty})]`).join(' -> ') || 'NULL';
+      const qStr = DsaBridge.queue.map(o => `[${o.oid}: ₹${o.total}]`).join(' -> ') || 'EMPTY';
+      document.getElementById('dsaStateDump').innerHTML = `
+        <div class="dsa-node-box"><strong>1. Singly Linked List (Shopping Cart):</strong><br>head -> ${llNodes} -> NULL</div>
+        <div class="dsa-node-box"><strong>2. Stack LIFO (Recent Delhi Searches):</strong><br>TOP -> [${DsaBridge.stack.join('] -> [')}]</div>
+        <div class="dsa-node-box"><strong>3. Queue FIFO (Kitchen Order Dispatch):</strong><br>FRONT -> ${qStr}</div>
+        <div class="dsa-node-box"><strong>4. Min-Heap Root (Nearest Delhi Rider):</strong><br>${DsaBridge.riders[0].name} (${DsaBridge.riders[0].dist.toFixed(1)} km away)</div>
+        <div class="dsa-node-box"><strong>5. Hybrid Prefix Trie + Levenshtein Index:</strong><br>${DsaBridge.trie.vocabulary.size} unique tokens indexed across ${RESTAURANTS.length} Delhi restaurants</div>
+      `;
+      openModal('dsaModal');
+    }
+
+    function doLogin() {
+      const e = document.getElementById('emailInput').value.trim();
+      const p = document.getElementById('passInput').value.trim();
+      if (DsaBridge.login(e, p)) {
+        document.getElementById('userPill').textContent = `🍛 ${e}`;
+        closeModal('authModal');
+      } else {
+        alert('Invalid login. Use Ishaan123 with any @gmail.com ID.');
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    try { DsaBridge.buildTrie(); } catch (e) { console.error(e); }
+    try { render(); } catch (e) { console.error(e); }
+    try { WeatherEngine.startLoop(); WeatherEngine.fetchDelhiLive(); } catch (e) { console.error(e); }
+  </script>
+</body>
+</html>
