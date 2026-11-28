@@ -1,40 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zwigato Delhi — Hyperlocal Food Delivery (DSA + HTML/C++)</title>
+  <title>Zwigato Delhi — Hyperlocal Food Delivery (Live Weather + C++ DSA)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --nav-bg: rgba(250, 247, 242, 0.90);
+      --surface: rgba(255, 255, 255, 0.88);
+      --nav-bg: rgba(250, 247, 242, 0.84);
       --ink: #141416;
       --muted: #686873;
       --terracotta: #E04E2A;
       --saffron: #F59E0B;
       --coriander: #16A34A;
       --border: rgba(20, 20, 22, 0.10);
-      --shadow-sm: 0 2px 10px rgba(20, 20, 22, 0.06);
+      --shadow-sm: 0 2px 12px rgba(20, 20, 22, 0.06);
       --shadow-lg: 0 14px 36px rgba(20, 20, 22, 0.16);
-      --input-bg: #FFFFFF;
+      --input-bg: rgba(255, 255, 255, 0.92);
     }
 
     /* Dark Screen Mode */
     body.dark {
-      --bg: #0D0E11;
-      --surface: #17191E;
-      --nav-bg: rgba(13, 14, 17, 0.90);
+      --bg: #0B0D12;
+      --surface: rgba(23, 26, 34, 0.86);
+      --nav-bg: rgba(11, 13, 18, 0.84);
       --ink: #F4F4F6;
       --muted: #9CA3AF;
-      --border: rgba(255, 255, 255, 0.11);
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.45);
       --shadow-lg: 0 14px 38px rgba(0, 0, 0, 0.65);
-      --input-bg: #1F2229;
+      --input-bg: rgba(31, 34, 43, 0.92);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +43,27 @@
       color: var(--ink);
       padding-bottom: 96px;
       line-height: 1.5;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.35s ease, color 0.25s ease;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Real-Time Weather Live Background Layer */
+    #weatherSky {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: background 1.2s ease;
+    }
+    #weatherCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
     }
 
     /* Cinematic Folded-Ribbon Z Splash */
@@ -76,7 +95,7 @@
       padding: 12px 20px;
     }
     .nav-inner {
-      max-width: 1260px; margin: 0 auto;
+      max-width: 1280px; margin: 0 auto;
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
@@ -85,15 +104,20 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 12px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
+      backdrop-filter: blur(10px);
       color: var(--ink);
       font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
     .pill.veg-on { background: #DCFCE7; color: #15803D; border-color: #86EFAC; }
     .pill.healthy-on { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
     .pill.dsa-btn { background: var(--terracotta); color: #FFFFFF; border-color: var(--terracotta); }
+    .pill.weather-pill {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(224,78,42,0.12), rgba(245,158,11,0.14));
+    }
 
     .search-box {
-      flex: 1; min-width: 230px; display: flex; align-items: center; gap: 8px;
+      flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px;
       background: var(--input-bg); border: 1px solid var(--border);
       border-radius: 14px; padding: 8px 14px; box-shadow: var(--shadow-sm);
     }
@@ -102,14 +126,15 @@
       background: transparent; color: var(--ink);
     }
 
-    main { max-width: 1260px; margin: 0 auto; padding: 20px; }
+    main { max-width: 1280px; margin: 0 auto; padding: 20px; }
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, var(--terracotta) 0%, var(--saffron) 100%);
+      background: linear-gradient(135deg, rgba(224, 78, 42, 0.94) 0%, rgba(245, 158, 11, 0.92) 100%);
       color: #fff; border-radius: 22px; padding: 24px 28px; margin-bottom: 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
       box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
     }
     .hero h1 { font-family: 'Fraunces', serif; font-size: 1.8rem; margin-bottom: 4px; }
 
@@ -120,6 +145,7 @@
     .chip {
       padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface); color: var(--ink);
+      backdrop-filter: blur(8px);
       font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
     .chip.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
@@ -130,6 +156,7 @@
     }
     .card {
       background: var(--surface); border-radius: 20px; overflow: hidden;
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border); box-shadow: var(--shadow-sm);
       transition: transform 0.22s ease;
     }
@@ -193,6 +220,7 @@
     }
     .modal {
       background: var(--surface); color: var(--ink);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       width: min(580px, 96vw); border-radius: 22px;
       padding: 22px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
@@ -211,7 +239,11 @@
 </head>
 <body>
 
-  <!-- Netflix-Style Intro Splash with Direct Inline Folded-Ribbon Z SVG -->
+  <!-- Real-Time Delhi Weather Background Sky & Particle Canvas -->
+  <div id="weatherSky"></div>
+  <canvas id="weatherCanvas"></canvas>
+
+  <!-- Netflix-Style Intro Splash -->
   <div id="splash">
     <button class="skip-btn" onclick="hideSplash()">Skip Intro ›</button>
     <svg class="nf-ribbon" width="110" height="110" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -229,14 +261,13 @@
       <polygon points="15,42 49,42 49,50 15,50" fill="url(#splashGradA)"/>
     </svg>
     <div style="color:#fff;font-family:'Fraunces',serif;font-size:2.1rem;font-weight:800;margin-top:14px;letter-spacing:2px;">ZWIGATO</div>
-    <div style="color:#9CA3AF;font-size:0.84rem;margin-top:6px;">New Delhi Edition • C++ DSA Engine + Web UI</div>
+    <div style="color:#9CA3AF;font-size:0.84rem;margin-top:6px;">New Delhi Edition • Live Weather + C++ DSA Engine</div>
   </div>
 
   <!-- Sticky Navigation Bar -->
   <header>
     <div class="nav-inner">
       <a class="brand" href="#">
-        <!-- Direct Inline Folded Ribbon Z Logo (Always Renders!) -->
         <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="16" fill="#141416"/>
           <defs>
@@ -254,7 +285,9 @@
         <span class="brand-name">Zwigato</span>
       </a>
 
-      <span class="pill">📍 New Delhi, India</span>
+      <button id="weatherPill" class="pill weather-pill" onclick="cycleWeatherDemo()" title="Live New Delhi Weather (Click to preview weather effects)">
+        🌤️ Delhi: Loading...
+      </button>
 
       <div class="search-box">
         <span>🔍</span>
@@ -274,7 +307,7 @@
     <section class="hero">
       <div>
         <h1>Iconic Flavors Across New Delhi</h1>
-        <p>From Old Delhi’s Jama Masjid to Connaught Place & Saket • Code <strong>ZWIGATO50</strong> for 50% OFF.</p>
+        <p id="weatherBannerText">Live New Delhi Weather Synced • Code <strong>ZWIGATO50</strong> for 50% OFF.</p>
       </div>
       <div style="font-size:2.5rem;">🕌🍛🛵</div>
     </section>
@@ -323,7 +356,7 @@
     </div>
   </div>
 
-  <!-- Live C++ DSA State Inspector Modal (For Presentation/Viva) -->
+  <!-- Live C++ DSA State Inspector Modal -->
   <div id="dsaModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -350,7 +383,215 @@
 
   <script>
     // =========================================================================
-    // ICONIC NEW DELHI RESTAURANTS & DISHES
+    // 1. REAL-TIME NEW DELHI WEATHER ENGINE (Open-Meteo Live API + Canvas FX)
+    // =========================================================================
+    const WeatherEngine = {
+      mode: 'clear_night', // 'clear_day' | 'clear_night' | 'haze' | 'rain' | 'storm'
+      temp: 18,
+      wind: 8,
+      label: 'Clear Night',
+      icon: '🌙',
+      particles: [],
+      flashAlpha: 0,
+      demoIndex: 0,
+
+      async fetchDelhiLive() {
+        try {
+          // New Delhi coordinates: 28.6139° N, 77.2090° E
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=28.6139&longitude=77.2090&current=temperature_2m,is_day,weather_code,wind_speed_10m&timezone=Asia%2FKolkata';
+          const res = await fetch(url);
+          const data = await res.json();
+          const cur = data.current;
+          this.temp = Math.round(cur.temperature_2m);
+          this.wind = Math.round(cur.wind_speed_10m);
+          const code = cur.weather_code;
+          const isDay = cur.is_day === 1;
+
+          if ([95, 96, 99].includes(code)) {
+            this.mode = 'storm'; this.label = 'Thunderstorm'; this.icon = '⛈️';
+          } else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
+            this.mode = 'rain'; this.label = 'Rainy'; this.icon = '🌧️';
+          } else if ([45, 48, 2, 3].includes(code)) {
+            this.mode = 'haze'; this.label = isDay ? 'Misty / Cloudy' : 'Delhi Mist'; this.icon = '🌫️';
+          } else {
+            this.mode = isDay ? 'clear_day' : 'clear_night';
+            this.label = isDay ? 'Sunny & Clear' : 'Clear Night';
+            this.icon = isDay ? '☀️' : '🌙';
+          }
+        } catch (err) {
+          // Graceful fallback if offline
+          const hr = new Date().getHours();
+          const isDay = hr >= 6 && hr < 18;
+          this.mode = isDay ? 'clear_day' : 'clear_night';
+          this.label = isDay ? 'Clear Sky' : 'Clear Night';
+          this.icon = isDay ? '☀️' : '🌙';
+        }
+        this.applyVisuals();
+      },
+
+      applyVisuals() {
+        const pill = document.getElementById('weatherPill');
+        const banner = document.getElementById('weatherBannerText');
+        const sky = document.getElementById('weatherSky');
+        const isDark = document.body.classList.contains('dark');
+
+        pill.textContent = `${this.icon} Delhi ${this.temp}°C • ${this.label}`;
+
+        const deliveryNote = (this.mode === 'rain' || this.mode === 'storm')
+          ? 'Rain surge active (+5 mins ETA) • Hot waterproof delivery bags enabled.'
+          : (this.mode === 'haze')
+          ? 'Misty Delhi weather • Dijkstra Graph prioritizing wide arterial roads.'
+          : 'Optimal riding conditions across New Delhi • Code ZWIGATO50 for 50% OFF.';
+
+        banner.innerHTML = `<strong>Live Delhi Weather (${this.temp}°C, Wind ${this.wind} km/h):</strong> ${deliveryNote}`;
+
+        // Set ambient sky gradient behind UI
+        if (this.mode === 'rain' || this.mode === 'storm') {
+          sky.style.background = isDark
+            ? 'radial-gradient(circle at 20% 10%, #1E293B 0%, #090D16 70%)'
+            : 'linear-gradient(180deg, #CBD5E1 0%, #E2E8F0 45%, #FAF7F2 100%)';
+        } else if (this.mode === 'haze') {
+          sky.style.background = isDark
+            ? 'radial-gradient(circle at 50% 0%, #27272A 0%, #0B0D12 75%)'
+            : 'linear-gradient(180deg, #E5E7EB 0%, #F3F4F6 50%, #FAF7F2 100%)';
+        } else if (this.mode === 'clear_night') {
+          sky.style.background = isDark
+            ? 'radial-gradient(circle at 80% 12%, rgba(245, 158, 11, 0.14) 0%, #0B0D12 65%)'
+            : 'linear-gradient(180deg, #E0E7FF 0%, #F5F3FF 40%, #FAF7F2 100%)';
+        } else {
+          sky.style.background = isDark
+            ? 'radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.18) 0%, #0B0D12 65%)'
+            : 'radial-gradient(circle at 85% 8%, rgba(253, 224, 71, 0.32) 0%, rgba(254, 243, 199, 0.45) 35%, #FAF7F2 80%)';
+        }
+
+        this.initParticles();
+      },
+
+      initParticles() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        this.particles = [];
+
+        if (this.mode === 'rain' || this.mode === 'storm') {
+          const count = this.mode === 'storm' ? 150 : 95;
+          for (let i = 0; i < count; i++) {
+            this.particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              len: 14 + Math.random() * 14,
+              speed: 9 + Math.random() * 7
+            });
+          }
+        } else if (this.mode === 'haze') {
+          for (let i = 0; i < 18; i++) {
+            this.particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 110 + Math.random() * 140,
+              vx: 0.25 + Math.random() * 0.35
+            });
+          }
+        } else {
+          // Stars (night) or floating warm pollen/sun motes (day)
+          const count = this.mode === 'clear_night' ? 75 : 40;
+          for (let i = 0; i < count; i++) {
+            this.particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.2 + Math.random() * 2.2,
+              phase: Math.random() * Math.PI * 2,
+              vy: -0.15 - Math.random() * 0.25
+            });
+          }
+        }
+      },
+
+      startLoop() {
+        const canvas = document.getElementById('weatherCanvas');
+        const ctx = canvas.getContext('2d');
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          this.initParticles();
+        };
+        window.addEventListener('resize', resize);
+        resize();
+
+        const tick = () => {
+          const w = canvas.width;
+          const h = canvas.height;
+          const isDark = document.body.classList.contains('dark');
+          ctx.clearRect(0, 0, w, h);
+
+          if (this.mode === 'rain' || this.mode === 'storm') {
+            ctx.strokeStyle = isDark ? 'rgba(147, 197, 253, 0.42)' : 'rgba(59, 130, 246, 0.36)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            for (const p of this.particles) {
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x - 2.5, p.y + p.len);
+              p.x -= 1.6;
+              p.y += p.speed;
+              if (p.y > h) { p.y = -20; p.x = Math.random() * (w + 60); }
+            }
+            ctx.stroke();
+
+            if (this.mode === 'storm') {
+              if (Math.random() < 0.006) this.flashAlpha = 0.28;
+              if (this.flashAlpha > 0) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`;
+                ctx.fillRect(0, 0, w, h);
+                this.flashAlpha -= 0.025;
+              }
+            }
+          } else if (this.mode === 'haze') {
+            for (const p of this.particles) {
+              const grad = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r);
+              grad.addColorStop(0, isDark ? 'rgba(156, 163, 175, 0.09)' : 'rgba(148, 163, 184, 0.20)');
+              grad.addColorStop(1, 'rgba(156, 163, 175, 0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              p.x += p.vx;
+              if (p.x - p.r > w) p.x = -p.r;
+            }
+          } else {
+            for (const p of this.particles) {
+              p.phase += 0.03;
+              const alpha = 0.28 + 0.38 * Math.sin(p.phase);
+              ctx.fillStyle = this.mode === 'clear_night'
+                ? (isDark ? `rgba(253, 224, 71, ${alpha})` : `rgba(99, 102, 241, ${alpha * 0.7})`)
+                : `rgba(245, 158, 11, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              p.y += p.vy;
+              if (p.y < -10) p.y = h + 10;
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    };
+
+    function cycleWeatherDemo() {
+      const states = [
+        { mode: 'rain', temp: 21, wind: 19, label: 'Monsoon Rain', icon: '🌧️' },
+        { mode: 'haze', temp: 15, wind: 6, label: 'Delhi Winter Mist', icon: '🌫️' },
+        { mode: 'clear_day', temp: 27, wind: 11, label: 'Sunny Delhi', icon: '☀️' },
+        { mode: 'storm', temp: 19, wind: 28, label: 'Thunderstorm', icon: '⛈️' },
+        { mode: 'clear_night', temp: 16, wind: 7, label: 'Clear Night', icon: '🌙' }
+      ];
+      const next = states[WeatherEngine.demoIndex % states.length];
+      WeatherEngine.demoIndex++;
+      Object.assign(WeatherEngine, next);
+      WeatherEngine.applyVisuals();
+    }
+
+    // =========================================================================
+    // 2. ICONIC NEW DELHI RESTAURANTS & DISHES
     // =========================================================================
     const RESTAURANTS = [
       { id: 1, name: "Karim's — Jama Masjid", cuisine: "Mughlai, Kebabs, Nihari", area: "Old Delhi", location: "Gali Kababian, Jama Masjid", node: 0, rating: 4.9, eta: 28, offer: "Heritage Special",
@@ -389,7 +630,7 @@
     ];
 
     // =========================================================================
-    // DSA BRIDGE (Mirrors zwigato_dsa.cpp Structures Live in Browser)
+    // 3. DSA BRIDGE (Mirrors zwigato_dsa.cpp Structures Live in Browser)
     // =========================================================================
     const DsaBridge = {
       cartHead: null,
@@ -497,6 +738,7 @@
       ui.dark = !ui.dark;
       document.body.classList.toggle('dark', ui.dark);
       document.getElementById('themeBtn').textContent = ui.dark ? '☀️ Light' : '🌙 Dark';
+      WeatherEngine.applyVisuals();
     }
 
     function filterArea(area, btn) {
@@ -527,12 +769,14 @@
         });
         if (!menu.length) return '';
 
+        const weatherExtraEta = (WeatherEngine.mode === 'rain' || WeatherEngine.mode === 'storm') ? 5 : 0;
+
         return `
           <article class="card">
             <div class="cover">
               <img src="${r.img}" alt="${r.name}" />
               <div class="scrim">
-                <span style="font-weight:700;font-size:0.82rem;">⚡ ${r.eta} mins</span>
+                <span style="font-weight:700;font-size:0.82rem;">⚡ ${r.eta + weatherExtraEta} mins</span>
                 <span style="background:var(--terracotta);padding:3px 9px;border-radius:8px;font-size:0.75rem;font-weight:700;">${r.offer}</span>
               </div>
             </div>
@@ -638,7 +882,7 @@
         <div class="dsa-node-box"><strong>2. Stack LIFO (Recent Delhi Searches):</strong><br>TOP -> [${DsaBridge.stack.join('] -> [')}]</div>
         <div class="dsa-node-box"><strong>3. Queue FIFO (Kitchen Order Dispatch):</strong><br>FRONT -> ${qStr}</div>
         <div class="dsa-node-box"><strong>4. Min-Heap Root (Nearest Delhi Rider):</strong><br>${DsaBridge.riders[0].name} (${DsaBridge.riders[0].dist.toFixed(1)} km away)</div>
-        <div class="dsa-node-box"><strong>5. C++ Source File:</strong><br>zwigato_dsa.cpp (Linked List, Stack, Queue, Heap, Trie, Hash Table, Dijkstra, Merge Sort)</div>
+        <div class="dsa-node-box"><strong>5. Live Weather Context:</strong><br>New Delhi ${WeatherEngine.temp}°C (${WeatherEngine.label}) — synced via Open-Meteo API</div>
       `;
       openModal('dsaModal');
     }
@@ -657,6 +901,9 @@
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
+    // Boot
+    WeatherEngine.startLoop();
+    WeatherEngine.fetchDelhiLive();
     render();
   </script>
 </body>
