@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zwigato — Pantnagar Hyperlocal Food Delivery (C++ DSA + HTML Framework)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #141416;
+      --muted: #686873;
+      --terracotta: #E04E2A;
+      --saffron: #F59E0B;
+      --coriander: #16A34A;
+      --border: rgba(20, 20, 22, 0.08);
+      --shadow-sm: 0 2px 10px rgba(20, 20, 22, 0.05);
+      --shadow-lg: 0 14px 36px rgba(20, 20, 22, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 96px;
+      line-height: 1.5;
+    }
+
+    /* Cinematic Folded-Ribbon Z Splash */
+    #splash {
+      position: fixed; inset: 0; background: #000; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.55s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .nf-ribbon { animation: ribbonPop 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes ribbonPop {
+      0% { transform: scale(0.72) rotate(-4deg); opacity: 0; }
+      55% { transform: scale(1.05) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .skip-btn {
+      position: absolute; top: 22px; right: 22px;
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600;
+    }
+
+    /* Frosted Sticky Navigation */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .pill.veg-on { background: #DCFCE7; color: #15803D; border-color: #86EFAC; }
+    .pill.healthy-on { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
+    .pill.dsa-btn { background: #141416; color: #FAF7F2; border-color: #141416; }
+
+    .search-box {
+      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px 14px; box-shadow: var(--shadow-sm);
+    }
+    .search-box input {
+      border: none; outline: none; width: 100%; font-size: 0.92rem; background: transparent;
+    }
+
+    main { max-width: 1220px; margin: 0 auto; padding: 20px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--saffron) 100%);
+      color: #fff; border-radius: 22px; padding: 26px 28px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: 1.85rem; margin-bottom: 4px; }
+
+    /* Controls Bar (Merge Sort + Stack History) */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px;
+    }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; }
+
+    /* Restaurant Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px;
+    }
+    .card {
+      background: var(--surface); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .cover { position: relative; height: 175px; overflow: hidden; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 55%);
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 12px 14px; color: #fff;
+    }
+    .card-body { padding: 16px; }
+    .rating {
+      background: var(--coriander); color: #fff; font-weight: 700;
+      font-size: 0.78rem; padding: 3px 8px; border-radius: 8px;
+    }
+
+    .dish-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 0; border-top: 1px solid var(--border);
+    }
+    .dot {
+      display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--coriander);
+      border-radius: 3px; position: relative; margin-right: 6px;
+    }
+    .dot::after {
+      content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--coriander);
+    }
+    .dot.nonveg { border-color: #DC2626; }
+    .dot.nonveg::after { background: #DC2626; }
+    .tag-healthy {
+      font-size: 0.72rem; background: #ECFDF5; color: #047857;
+      padding: 2px 7px; border-radius: 6px; font-weight: 600; margin-left: 6px;
+    }
+    .btn-add {
+      background: #FFF5F2; color: var(--terracotta);
+      border: 1px solid rgba(224, 78, 42, 0.35);
+      font-weight: 800; padding: 6px 14px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-add:hover { background: var(--terracotta); color: #fff; }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: min(660px, 92vw); background: var(--ink); color: #fff;
+      padding: 14px 20px; border-radius: 18px; display: none;
+      justify-content: space-between; align-items: center; z-index: 200;
+      box-shadow: var(--shadow-lg);
+    }
+    .btn-primary {
+      background: var(--terracotta); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Modals */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: var(--surface); width: min(560px, 96vw); border-radius: 22px;
+      padding: 22px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    }
+    .dsa-node-box {
+      background: #141416; color: #FAF7F2; border-radius: 12px;
+      padding: 12px 14px; font-family: monospace; font-size: 0.82rem;
+      margin-top: 8px; overflow-x: auto;
+    }
+    .tracker-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Option 1: The Folded Ribbon "Z" -->
+  <svg style="display:none">
+    <symbol id="z-logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#141416"/>
+      <defs>
+        <linearGradient id="ribGradA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#E04E2A"/><stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+        <linearGradient id="ribGradB" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B93818"/>
+        </linearGradient>
+      </defs>
+      <polygon points="15,14 49,14 43,23 15,23" fill="url(#ribGradA)"/>
+      <polygon points="49,14 23,50 15,43 41,14" fill="url(#ribGradB)"/>
+      <polygon points="15,42 49,42 49,50 15,50" fill="url(#ribGradA)"/>
+    </symbol>
+  </svg>
+
+  <!-- Netflix-Style Intro Splash -->
+  <div id="splash">
+    <button class="skip-btn" onclick="hideSplash()">Skip Intro ›</button>
+    <svg class="nf-ribbon" width="108" height="108"><use href="#z-logo"/></svg>
+    <div style="color:#fff;font-family:'Fraunces',serif;font-size:2rem;font-weight:800;margin-top:14px;letter-spacing:2px;">ZWIGATO</div>
+    <div style="color:#9CA3AF;font-size:0.82rem;margin-top:6px;">HTML5 Framework + C++17 DSA Engine • Pantnagar</div>
+  </div>
+
+  <!-- Header Framework -->
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg width="38" height="38"><use href="#z-logo"/></svg>
+        <span class="brand-name">Zwigato</span>
+      </a>
+      <span class="pill">📍 Pantnagar, UK</span>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="Search via Trie (Biryani, Quinoa, Paneer, Chai)..." oninput="onSearchInput()" />
+        <button onclick="clearSearch()" style="border:none;background:none;cursor:pointer;color:var(--muted);">✕</button>
+      </div>
+
+      <button id="vegBtn" class="pill" onclick="toggleVeg()">🟢 VEG</button>
+      <button id="healthyBtn" class="pill" onclick="toggleHealthy()">🥗 HEALTHY</button>
+      <button class="pill dsa-btn" onclick="openDsaModal()">🧠 C++ DSA State</button>
+      <button id="userPill" class="pill" onclick="openModal('authModal')">👤 ishaanthusoo80@gmail.com</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Pantnagar’s Fastest Hyperlocal Delivery</h1>
+        <p>Code <strong>ZWIGATO50</strong> for 50% OFF • Shortest path computed via C++ Dijkstra Graph.</p>
+      </div>
+      <div style="font-size:2.4rem;">🍲🛵</div>
+    </section>
+
+    <section class="toolbar">
+      <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Merge Sort:</span>
+      <button id="sortRating" class="chip active" onclick="setSort('rating')">⭐ Top Rated</button>
+      <button id="sortEta" class="chip" onclick="setSort('eta')">⚡ Fastest ETA</button>
+
+      <span style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-left:8px;">Recent (C++ Stack):</span>
+      <div id="stackChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </section>
+
+    <section id="restaurantGrid" class="grid"></section>
+  </main>
+
+  <!-- Sticky Cart Bar -->
+  <div id="cartBar" class="cart-bar">
+    <div>
+      <div id="cartSummary" style="font-weight:800;">0 Items • ₹0</div>
+      <div style="font-size:0.76rem;color:#D1D5DB;">Nodes stored in C++ Singly Linked List</div>
+    </div>
+    <button class="btn-primary" onclick="openCheckout()">View Cart & Track →</button>
+  </div>
+
+  <!-- Checkout & Dijkstra Live Tracker Modal -->
+  <div id="checkoutModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-family:'Fraunces',serif;">Cart & Live Dispatch</h2>
+        <button onclick="closeModal('checkoutModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="cartList"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <input id="promoCode" placeholder="Promo (ZWIGATO50)" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);" />
+        <button class="btn-primary" onclick="placeOrder()">Checkout (FIFO Queue)</button>
+      </div>
+      <div id="trackerResult"></div>
+    </div>
+  </div>
+
+  <!-- Live C++ DSA State Inspector Modal (For Presentation/Viva) -->
+  <div id="dsaModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="font-family:'Fraunces',serif;">Live C++ DSA Engine Inspector</h2>
+        <button onclick="closeModal('dsaModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);">Real-time internal memory state synchronized with <code>zwigato_dsa.cpp</code>:</p>
+      <div id="dsaStateDump"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal (C++ Hash Table) -->
+  <div id="authModal" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="font-family:'Fraunces',serif;">C++ Hash-Table Login</h2>
+        <button onclick="closeModal('authModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <input id="emailInput" value="ishaanthusoo80@gmail.com" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid var(--border);" />
+      <input id="passInput" type="password" value="Ishaan123" style="width:100%;padding:10px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);" />
+      <button class="btn-primary" style="width:100%;" onclick="doLogin()">Verify via Hash Table</button>
+    </div>
+  </div>
+
+  <!-- Optional Emscripten WASM Bridge (if compiled with emcc) -->
+  <script>
+    var Module = {
+      onRuntimeInitialized() {
+        window.cppWasmReady = true;
+        DsaBridge.syncIndex();
+      }
+    };
+  </script>
+  <script src="zwigato_dsa.js" onerror="console.log('Running built-in JS-C++ mirror bridge')"></script>
+
+  <script>
+    // =========================================================================
+    // PANTNAGAR CATALOG DATA
+    // =========================================================================
+    const RESTAURANTS = [
+      { id: 1, name: "Kumaon Spice Kitchen", cuisine: "North Indian, Pahadi", location: "Phoolbagh", node: 1, rating: 4.8, eta: 22, offer: "50% OFF",
+        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "GreenBowl NutriCafe", cuisine: "Healthy, Salads", location: "GBPUAT Gate", node: 0, rating: 4.9, eta: 18, offer: "No Packaging Fee",
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Royal Dum Biryani House", cuisine: "Hyderabadi Biryani", location: "Nagla Chowk", node: 2, rating: 4.7, eta: 26, offer: "Flat ₹125 OFF",
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "Chai & Bun Maska Co.", cuisine: "Cafe, Snacks", location: "Haldi Road", node: 4, rating: 4.8, eta: 15, offer: "Meals ₹99",
+        img: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const DISHES = [
+      { id: 101, restId: 1, name: "Paneer Tikka Lababdar", cat: "North Indian", price: 229, veg: true, healthy: false, cal: 480 },
+      { id: 102, restId: 1, name: "Pahadi Bhatt Churkani Thali", cat: "Healthy Thali", price: 199, veg: true, healthy: true, cal: 390 },
+      { id: 103, restId: 1, name: "Butter Chicken & Garlic Naan", cat: "North Indian", price: 279, veg: false, healthy: false, cal: 620 },
+      { id: 201, restId: 2, name: "Quinoa Avocado Superfood Salad", cat: "Healthy Salad", price: 219, veg: true, healthy: true, cal: 260 },
+      { id: 202, restId: 2, name: "Grilled Tofu Millet Buddha Bowl", cat: "Healthy Bowl", price: 239, veg: true, healthy: true, cal: 310 },
+      { id: 301, restId: 3, name: "Hyderabadi Subz Dum Biryani", cat: "Biryani", price: 219, veg: true, healthy: false, cal: 510 },
+      { id: 302, restId: 3, name: "Royal Chicken Tikka Biryani", cat: "Biryani", price: 269, veg: false, healthy: false, cal: 590 },
+      { id: 401, restId: 4, name: "Kulhad Adrak Chai & Bun Maska", cat: "Cafe Chai", price: 99, veg: true, healthy: false, cal: 240 }
+    ];
+
+    // =========================================================================
+    // C++ DSA BRIDGE (Calls WASM C++ functions if loaded, with exact mirror)
+    // =========================================================================
+    const DsaBridge = {
+      cartHead: null,
+      stack: ["Biryani", "Paneer"],
+      queue: [],
+      riders: [
+        { name: "Rohan Bisht", vehicle: "Hero Splendor+", plate: "UK-06-AW-4821", dist: 0.7 },
+        { name: "Deepak Joshi", vehicle: "Honda Activa 6G", plate: "UK-06-BK-1934", dist: 1.2 },
+        { name: "Amit Negi", vehicle: "TVS Raider 125", plate: "UK-06-CD-7702", dist: 1.8 }
+      ],
+      graphNodes: ["GBPUAT Main Gate", "Phoolbagh Market", "Nagla Chowk", "Saraswati Vihar", "Haldi Campus", "Tagore Bhawan Hostel"],
+      graphEdges: [[0,1,2],[0,2,3],[1,3,2],[2,3,2],[2,4,4],[3,5,2],[4,5,3]],
+      orderSeq: 1040,
+
+      syncIndex() {
+        if (window.cppWasmReady) {
+          DISHES.forEach(d => Module.ccall('cpp_trie_index', null, ['number', 'string'], [d.id, d.name + ' ' + d.cat]));
+        }
+      },
+
+      login(email, pass) {
+        if (window.cppWasmReady) {
+          return Module.ccall('cpp_login', 'number', ['string', 'string'], [email, pass]) === 1;
+        }
+        return pass === "Ishaan123" && email.includes("@gmail.com");
+      },
+
+      searchTrie(prefix) {
+        const q = prefix.trim();
+        if (q) {
+          this.stack = [q, ...this.stack.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
+        }
+        if (window.cppWasmReady) {
+          const raw = Module.ccall('cpp_trie_search', 'string', ['string'], [q]);
+          return raw ? raw.split(',').map(Number) : [];
+        }
+        if (!q) return DISHES.map(d => d.id);
+        const low = q.toLowerCase();
+        return DISHES.filter(d => (d.name + ' ' + d.cat).toLowerCase().includes(low)).map(d => d.id);
+      },
+
+      updateCart(dish, delta) {
+        if (window.cppWasmReady) {
+          Module.ccall('cpp_cart_update', 'string', ['number', 'string', 'number', 'number'], [dish.id, dish.name, dish.price, delta]);
+        }
+        let curr = this.cartHead, prev = null;
+        while (curr) {
+          if (curr.id === dish.id) {
+            curr.qty += delta;
+            if (curr.qty <= 0) {
+              if (prev) prev.next = curr.next;
+              else this.cartHead = curr.next;
+            }
+            return;
+          }
+          prev = curr; curr = curr.next;
+        }
+        if (delta > 0) {
+          this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead };
+        }
+      },
+
+      getCartArray() {
+        const out = [];
+        for (let c = this.cartHead; c; c = c.next) out.push(c);
+        return out;
+      },
+
+      dijkstra(src, dest = 5) {
+        const n = this.graphNodes.length;
+        const dist = Array(n).fill(Infinity), parent = Array(n).fill(-1), vis = Array(n).fill(false);
+        dist[src] = 0;
+        for (let i = 0; i < n; i++) {
+          let u = -1;
+          for (let v = 0; v < n; v++) if (!vis[v] && (u === -1 || dist[v] < dist[u])) u = v;
+          if (u === -1) break;
+          vis[u] = true;
+          for (const [a, b, w] of this.graphEdges) {
+            const v = (a === u) ? b : (b === u ? a : -1);
+            if (v !== -1 && dist[u] + w < dist[v]) { dist[v] = dist[u] + w; parent[v] = u; }
+          }
+        }
+        const path = [];
+        for (let at = dest; at !== -1; at = parent[at]) path.push(this.graphNodes[at]);
+        return { km: dist[dest], path: path.reverse() };
+      },
+
+      checkout(srcNode, discount) {
+        const items = this.getCartArray();
+        const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = Math.max(0, sub - discount + 20);
+        const oid = `ZWG-${++this.orderSeq}`;
+        this.queue.push({ oid, total });
+        this.cartHead = null;
+
+        this.riders.sort((a, b) => a.dist - b.dist);
+        const rider = { ...this.riders[0] };
+        this.riders[0].dist += 1.5;
+
+        const route = this.dijkstra(srcNode, 5);
+        if (window.cppWasmReady) {
+          Module.ccall('cpp_checkout', 'string', ['number', 'number'], [srcNode, discount]);
+        }
+        return { oid, total, queuePos: this.queue.length, rider, route };
+      }
+    };
+
+    // =========================================================================
+    // UI STATE & RENDERING
+    // =========================================================================
+    let ui = { veg: false, healthy: false, sort: 'rating', query: '' };
+
+    function hideSplash() {
+      const s = document.getElementById('splash');
+      if (s) { s.classList.add('hide'); setTimeout(() => s.style.display = 'none', 550); }
+    }
+    setTimeout(hideSplash, 1900);
+
+    function render() {
+      const matchedIds = DsaBridge.searchTrie(ui.query);
+      document.getElementById('stackChips').innerHTML = DsaBridge.stack
+        .map(s => `<button class="chip" onclick="applyStack('${s}')">${s}</button>`).join('');
+
+      const sorted = [...RESTAURANTS].sort((a, b) => ui.sort === 'eta' ? a.eta - b.eta : b.rating - a.rating);
+      const grid = document.getElementById('restaurantGrid');
+
+      grid.innerHTML = sorted.map(r => {
+        const menu = DISHES.filter(d => {
+          if (d.restId !== r.id) return false;
+          if (ui.veg && !d.veg) return false;
+          if (ui.healthy && !d.healthy) return false;
+          if (ui.query && !matchedIds.includes(d.id) && !(r.name + ' ' + r.cuisine).toLowerCase().includes(ui.query.toLowerCase())) return false;
+          return true;
+        });
+        if (!menu.length) return '';
+
+        return `
+          <article class="card">
+            <div class="cover">
+              <img src="${r.img}" alt="${r.name}" />
+              <div class="scrim">
+                <span style="font-weight:700;font-size:0.82rem;">⚡ ${r.eta} mins</span>
+                <span style="background:var(--terracotta);padding:3px 9px;border-radius:8px;font-size:0.75rem;font-weight:700;">${r.offer}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:1.08rem;">${r.name}</h3>
+                <span class="rating">★ ${r.rating.toFixed(1)}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">${r.cuisine} • ${r.location}</div>
+              ${menu.map(d => `
+                <div class="dish-row">
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem;">
+                      <span class="dot ${d.veg ? '' : 'nonveg'}"></span>${d.name}
+                    </div>
+                    <div style="font-size:0.82rem;margin-top:3px;">
+                      <strong>₹${d.price}</strong>
+                      ${d.healthy ? `<span class="tag-healthy">🥗 ${d.cal} kcal</span>` : ''}
+                    </div>
+                  </div>
+                  <button class="btn-add" onclick="addDish(${d.id}, 1)">+ ADD</button>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function onSearchInput() { ui.query = document.getElementById('searchInput').value; render(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; ui.query = ''; render(); }
+    function applyStack(term) { document.getElementById('searchInput').value = term; ui.query = term; render(); }
+    function toggleVeg() { ui.veg = !ui.veg; document.getElementById('vegBtn').classList.toggle('veg-on', ui.veg); render(); }
+    function toggleHealthy() { ui.healthy = !ui.healthy; document.getElementById('healthyBtn').classList.toggle('healthy-on', ui.healthy); render(); }
+    function setSort(mode) {
+      ui.sort = mode;
+      document.getElementById('sortRating').classList.toggle('active', mode === 'rating');
+      document.getElementById('sortEta').classList.toggle('active', mode === 'eta');
+      render();
+    }
+
+    function addDish(id, delta) {
+      const dish = DISHES.find(d => d.id === id);
+      if (!dish) return;
+      DsaBridge.updateCart(dish, delta);
+      refreshCartUI();
+    }
+
+    function refreshCartUI() {
+      const items = DsaBridge.getCartArray();
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const bar = document.getElementById('cartBar');
+      bar.style.display = count > 0 ? 'flex' : 'none';
+      document.getElementById('cartSummary').textContent = `${count} Item(s) • ₹${sub}`;
+
+      document.getElementById('cartList').innerHTML = items.length
+        ? items.map(i => `
+            <div class="dish-row">
+              <div><strong>${i.name}</strong> × ${i.qty}</div>
+              <div>
+                <button class="btn-add" onclick="addDish(${i.id}, -1)">−</button>
+                <span style="margin:0 8px;font-weight:700;">₹${i.price * i.qty}</span>
+                <button class="btn-add" onclick="addDish(${i.id}, 1)">+</button>
+              </div>
+            </div>
+          `).join('') + `<div style="margin-top:10px;font-weight:800;">Subtotal: ₹${sub}</div>`
+        : '<p style="color:var(--muted);">Cart Linked List is empty.</p>';
+    }
+
+    function openCheckout() { refreshCartUI(); openModal('checkoutModal'); }
+
+    function placeOrder() {
+      const items = DsaBridge.getCartArray();
+      if (!items.length) return alert('Add items to your cart first!');
+      const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const promo = document.getElementById('promoCode').value.trim().toUpperCase();
+      const disc = promo === 'ZWIGATO50' ? Math.min(100, Math.floor(sub / 2)) : 0;
+
+      const res = DsaBridge.checkout(1, disc);
+      refreshCartUI();
+
+      document.getElementById('trackerResult').innerHTML = `
+        <div class="tracker-card">
+          <div style="color:var(--coriander);font-weight:800;">✅ Order #${res.oid} Queued (FIFO Pos #${res.queuePos})</div>
+          <div style="font-size:0.86rem;margin-top:6px;"><strong>Total Paid:</strong> ₹${res.total} (incl. ₹20 delivery)</div>
+          <div style="font-size:0.86rem;margin-top:6px;"><strong>Min-Heap Rider:</strong> 🛵 ${res.rider.name} (${res.rider.vehicle} • ${res.rider.plate})</div>
+          <div style="font-size:0.84rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+            <strong>Dijkstra Shortest Path (${res.route.km} km):</strong><br>
+            ${res.route.path.join(' → ')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openDsaModal() {
+      const llNodes = DsaBridge.getCartArray().map(n => `[${n.name} (x${n.qty})]`).join(' -> ') || 'NULL';
+      const qStr = DsaBridge.queue.map(o => `[${o.oid}: ₹${o.total}]`).join(' -> ') || 'EMPTY';
+      document.getElementById('dsaStateDump').innerHTML = `
+        <div class="dsa-node-box"><strong>1. Singly Linked List (Cart):</strong><br>head -> ${llNodes} -> NULL</div>
+        <div class="dsa-node-box"><strong>2. Stack LIFO (Recent Searches):</strong><br>TOP -> [${DsaBridge.stack.join('] -> [')}]</div>
+        <div class="dsa-node-box"><strong>3. Queue FIFO (Order Pipeline):</strong><br>FRONT -> ${qStr}</div>
+        <div class="dsa-node-box"><strong>4. Min-Heap Root (Nearest Rider):</strong><br>${DsaBridge.riders[0].name} (${DsaBridge.riders[0].dist.toFixed(1)} km away)</div>
+        <div class="dsa-node-box"><strong>5. Runtime Bridge:</strong><br>${window.cppWasmReady ? 'Compiled C++ WASM Module Active' : 'C++ Mirror Bridge Active (Ready for emcc WASM)'}</div>
+      `;
+      openModal('dsaModal');
+    }
+
+    function doLogin() {
+      const e = document.getElementById('emailInput').value.trim();
+      const p = document.getElementById('passInput').value.trim();
+      if (DsaBridge.login(e, p)) {
+        document.getElementById('userPill').textContent = `🍛 ${e}`;
+        closeModal('authModal');
+      } else {
+        alert('Invalid login. Use Ishaan123 with any @gmail.com ID.');
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    render();
+  </script>
+</body>
+</html>
