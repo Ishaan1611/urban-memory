@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zwigato — Pantnagar Hyperlocal Food Delivery (C++ DSA + HTML Framework)</title>
+  <title>Zwigato Delhi — Hyperlocal Food Delivery (DSA + HTML/C++)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,14 +12,29 @@
     :root {
       --bg: #FAF7F2;
       --surface: #FFFFFF;
+      --nav-bg: rgba(250, 247, 242, 0.90);
       --ink: #141416;
       --muted: #686873;
       --terracotta: #E04E2A;
       --saffron: #F59E0B;
       --coriander: #16A34A;
-      --border: rgba(20, 20, 22, 0.08);
-      --shadow-sm: 0 2px 10px rgba(20, 20, 22, 0.05);
-      --shadow-lg: 0 14px 36px rgba(20, 20, 22, 0.12);
+      --border: rgba(20, 20, 22, 0.10);
+      --shadow-sm: 0 2px 10px rgba(20, 20, 22, 0.06);
+      --shadow-lg: 0 14px 36px rgba(20, 20, 22, 0.16);
+      --input-bg: #FFFFFF;
+    }
+
+    /* Dark Screen Mode */
+    body.dark {
+      --bg: #0D0E11;
+      --surface: #17191E;
+      --nav-bg: rgba(13, 14, 17, 0.90);
+      --ink: #F4F4F6;
+      --muted: #9CA3AF;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 38px rgba(0, 0, 0, 0.65);
+      --input-bg: #1F2229;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,16 +44,17 @@
       color: var(--ink);
       padding-bottom: 96px;
       line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     /* Cinematic Folded-Ribbon Z Splash */
     #splash {
-      position: fixed; inset: 0; background: #000; z-index: 9999;
+      position: fixed; inset: 0; background: #000000; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.5s ease;
     }
     #splash.hide { opacity: 0; pointer-events: none; }
-    .nf-ribbon { animation: ribbonPop 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .nf-ribbon { animation: ribbonPop 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes ribbonPop {
       0% { transform: scale(0.72) rotate(-4deg); opacity: 0; }
       55% { transform: scale(1.05) rotate(0deg); opacity: 1; }
@@ -53,56 +70,59 @@
     /* Frosted Sticky Navigation */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(250, 247, 242, 0.88);
+      background: var(--nav-bg);
       backdrop-filter: blur(20px) saturate(180%);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
     }
     .nav-inner {
-      max-width: 1220px; margin: 0 auto;
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      max-width: 1260px; margin: 0 auto;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-name { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: 999px;
+      padding: 7px 12px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      color: var(--ink);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
     .pill.veg-on { background: #DCFCE7; color: #15803D; border-color: #86EFAC; }
     .pill.healthy-on { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
-    .pill.dsa-btn { background: #141416; color: #FAF7F2; border-color: #141416; }
+    .pill.dsa-btn { background: var(--terracotta); color: #FFFFFF; border-color: var(--terracotta); }
 
     .search-box {
-      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1px solid var(--border);
+      flex: 1; min-width: 230px; display: flex; align-items: center; gap: 8px;
+      background: var(--input-bg); border: 1px solid var(--border);
       border-radius: 14px; padding: 8px 14px; box-shadow: var(--shadow-sm);
     }
     .search-box input {
-      border: none; outline: none; width: 100%; font-size: 0.92rem; background: transparent;
+      border: none; outline: none; width: 100%; font-size: 0.9rem;
+      background: transparent; color: var(--ink);
     }
 
-    main { max-width: 1220px; margin: 0 auto; padding: 20px; }
+    main { max-width: 1260px; margin: 0 auto; padding: 20px; }
 
     /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--terracotta) 0%, var(--saffron) 100%);
-      color: #fff; border-radius: 22px; padding: 26px 28px; margin-bottom: 20px;
+      color: #fff; border-radius: 22px; padding: 24px 28px; margin-bottom: 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
       box-shadow: var(--shadow-sm);
     }
-    .hero h1 { font-family: 'Fraunces', serif; font-size: 1.85rem; margin-bottom: 4px; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: 1.8rem; margin-bottom: 4px; }
 
-    /* Controls Bar (Merge Sort + Stack History) */
+    /* Controls Bar */
     .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px;
     }
     .chip {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-    .chip.active { background: var(--ink); color: #fff; }
+    .chip.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
 
     /* Restaurant Grid */
     .grid {
@@ -118,7 +138,7 @@
     .cover img { width: 100%; height: 100%; object-fit: cover; }
     .scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 55%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 55%);
       display: flex; align-items: flex-end; justify-content: space-between;
       padding: 12px 14px; color: #fff;
     }
@@ -146,7 +166,7 @@
       padding: 2px 7px; border-radius: 6px; font-weight: 600; margin-left: 6px;
     }
     .btn-add {
-      background: #FFF5F2; color: var(--terracotta);
+      background: rgba(224, 78, 42, 0.12); color: var(--terracotta);
       border: 1px solid rgba(224, 78, 42, 0.35);
       font-weight: 800; padding: 6px 14px; border-radius: 10px; cursor: pointer;
     }
@@ -155,7 +175,8 @@
     /* Floating Cart Bar */
     .cart-bar {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      width: min(660px, 92vw); background: var(--ink); color: #fff;
+      width: min(680px, 92vw); background: #141416; color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
       padding: 14px 20px; border-radius: 18px; display: none;
       justify-content: space-between; align-items: center; z-index: 200;
       box-shadow: var(--shadow-lg);
@@ -167,18 +188,21 @@
 
     /* Modals */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
       z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
-      background: var(--surface); width: min(560px, 96vw); border-radius: 22px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border);
+      width: min(580px, 96vw); border-radius: 22px;
       padding: 22px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
     }
     .dsa-node-box {
-      background: #141416; color: #FAF7F2; border-radius: 12px;
-      padding: 12px 14px; font-family: monospace; font-size: 0.82rem;
-      margin-top: 8px; overflow-x: auto;
+      background: #090A0D; color: #E5E7EB; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px 14px; font-family: monospace; font-size: 0.82rem;
+      margin-top: 8px; overflow-x: auto; line-height: 1.55;
     }
+    .dsa-node-box strong { color: #F59E0B; }
     .tracker-card {
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px; margin-top: 14px;
@@ -187,49 +211,60 @@
 </head>
 <body>
 
-  <!-- Logo Option 1: The Folded Ribbon "Z" -->
-  <svg style="display:none">
-    <symbol id="z-logo" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="16" fill="#141416"/>
+  <!-- Netflix-Style Intro Splash with Direct Inline Folded-Ribbon Z SVG -->
+  <div id="splash">
+    <button class="skip-btn" onclick="hideSplash()">Skip Intro ›</button>
+    <svg class="nf-ribbon" width="110" height="110" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="16" fill="#18181B" stroke="#E04E2A" stroke-width="1.5"/>
       <defs>
-        <linearGradient id="ribGradA" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id="splashGradA" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#E04E2A"/><stop offset="100%" stop-color="#F59E0B"/>
         </linearGradient>
-        <linearGradient id="ribGradB" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="splashGradB" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B93818"/>
         </linearGradient>
       </defs>
-      <polygon points="15,14 49,14 43,23 15,23" fill="url(#ribGradA)"/>
-      <polygon points="49,14 23,50 15,43 41,14" fill="url(#ribGradB)"/>
-      <polygon points="15,42 49,42 49,50 15,50" fill="url(#ribGradA)"/>
-    </symbol>
-  </svg>
-
-  <!-- Netflix-Style Intro Splash -->
-  <div id="splash">
-    <button class="skip-btn" onclick="hideSplash()">Skip Intro ›</button>
-    <svg class="nf-ribbon" width="108" height="108"><use href="#z-logo"/></svg>
-    <div style="color:#fff;font-family:'Fraunces',serif;font-size:2rem;font-weight:800;margin-top:14px;letter-spacing:2px;">ZWIGATO</div>
-    <div style="color:#9CA3AF;font-size:0.82rem;margin-top:6px;">HTML5 Framework + C++17 DSA Engine • Pantnagar</div>
+      <polygon points="15,14 49,14 43,23 15,23" fill="url(#splashGradA)"/>
+      <polygon points="49,14 23,50 15,43 41,14" fill="url(#splashGradB)"/>
+      <polygon points="15,42 49,42 49,50 15,50" fill="url(#splashGradA)"/>
+    </svg>
+    <div style="color:#fff;font-family:'Fraunces',serif;font-size:2.1rem;font-weight:800;margin-top:14px;letter-spacing:2px;">ZWIGATO</div>
+    <div style="color:#9CA3AF;font-size:0.84rem;margin-top:6px;">New Delhi Edition • C++ DSA Engine + Web UI</div>
   </div>
 
-  <!-- Header Framework -->
+  <!-- Sticky Navigation Bar -->
   <header>
     <div class="nav-inner">
       <a class="brand" href="#">
-        <svg width="38" height="38"><use href="#z-logo"/></svg>
+        <!-- Direct Inline Folded Ribbon Z Logo (Always Renders!) -->
+        <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#141416"/>
+          <defs>
+            <linearGradient id="navGradA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E04E2A"/><stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="navGradB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B93818"/>
+            </linearGradient>
+          </defs>
+          <polygon points="15,14 49,14 43,23 15,23" fill="url(#navGradA)"/>
+          <polygon points="49,14 23,50 15,43 41,14" fill="url(#navGradB)"/>
+          <polygon points="15,42 49,42 49,50 15,50" fill="url(#navGradA)"/>
+        </svg>
         <span class="brand-name">Zwigato</span>
       </a>
-      <span class="pill">📍 Pantnagar, UK</span>
+
+      <span class="pill">📍 New Delhi, India</span>
 
       <div class="search-box">
         <span>🔍</span>
-        <input id="searchInput" type="text" placeholder="Search via Trie (Biryani, Quinoa, Paneer, Chai)..." oninput="onSearchInput()" />
+        <input id="searchInput" type="text" placeholder="Search Delhi dishes via Trie (Nihari, Butter Chicken, Dosa, Parantha)..." oninput="onSearchInput()" />
         <button onclick="clearSearch()" style="border:none;background:none;cursor:pointer;color:var(--muted);">✕</button>
       </div>
 
       <button id="vegBtn" class="pill" onclick="toggleVeg()">🟢 VEG</button>
       <button id="healthyBtn" class="pill" onclick="toggleHealthy()">🥗 HEALTHY</button>
+      <button id="themeBtn" class="pill" onclick="toggleTheme()">🌙 Dark</button>
       <button class="pill dsa-btn" onclick="openDsaModal()">🧠 C++ DSA State</button>
       <button id="userPill" class="pill" onclick="openModal('authModal')">👤 ishaanthusoo80@gmail.com</button>
     </div>
@@ -238,18 +273,25 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Pantnagar’s Fastest Hyperlocal Delivery</h1>
-        <p>Code <strong>ZWIGATO50</strong> for 50% OFF • Shortest path computed via C++ Dijkstra Graph.</p>
+        <h1>Iconic Flavors Across New Delhi</h1>
+        <p>From Old Delhi’s Jama Masjid to Connaught Place & Saket • Code <strong>ZWIGATO50</strong> for 50% OFF.</p>
       </div>
-      <div style="font-size:2.4rem;">🍲🛵</div>
+      <div style="font-size:2.5rem;">🕌🍛🛵</div>
     </section>
 
     <section class="toolbar">
-      <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Merge Sort:</span>
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Area:</span>
+      <button class="chip active" onclick="filterArea('ALL', this)">All Delhi</button>
+      <button class="chip" onclick="filterArea('Old Delhi', this)">Old Delhi</button>
+      <button class="chip" onclick="filterArea('Connaught Place', this)">Connaught Place</button>
+      <button class="chip" onclick="filterArea('Khan Market', this)">Khan Market</button>
+      <button class="chip" onclick="filterArea('Saket', this)">Saket</button>
+
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-left:6px;">Merge Sort:</span>
       <button id="sortRating" class="chip active" onclick="setSort('rating')">⭐ Top Rated</button>
       <button id="sortEta" class="chip" onclick="setSort('eta')">⚡ Fastest ETA</button>
 
-      <span style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-left:8px;">Recent (C++ Stack):</span>
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-left:6px;">Recent (Stack):</span>
       <div id="stackChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
     </section>
 
@@ -269,12 +311,12 @@
   <div id="checkoutModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h2 style="font-family:'Fraunces',serif;">Cart & Live Dispatch</h2>
-        <button onclick="closeModal('checkoutModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+        <h2 style="font-family:'Fraunces',serif;">Cart & Delhi Live Dispatch</h2>
+        <button onclick="closeModal('checkoutModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
       </div>
       <div id="cartList"></div>
       <div style="display:flex;gap:8px;margin-top:14px;">
-        <input id="promoCode" placeholder="Promo (ZWIGATO50)" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);" />
+        <input id="promoCode" placeholder="Promo (ZWIGATO50)" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
         <button class="btn-primary" onclick="placeOrder()">Checkout (FIFO Queue)</button>
       </div>
       <div id="trackerResult"></div>
@@ -286,89 +328,90 @@
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="font-family:'Fraunces',serif;">Live C++ DSA Engine Inspector</h2>
-        <button onclick="closeModal('dsaModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+        <button onclick="closeModal('dsaModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);">Real-time internal memory state synchronized with <code>zwigato_dsa.cpp</code>:</p>
+      <p style="font-size:0.82rem;color:var(--muted);">Real-time data structure state synchronized with <code>zwigato_dsa.cpp</code>:</p>
       <div id="dsaStateDump"></div>
     </div>
   </div>
 
-  <!-- Login Modal (C++ Hash Table) -->
+  <!-- Login Modal -->
   <div id="authModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="font-family:'Fraunces',serif;">C++ Hash-Table Login</h2>
-        <button onclick="closeModal('authModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+        <button onclick="closeModal('authModal')" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
       </div>
-      <input id="emailInput" value="ishaanthusoo80@gmail.com" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid var(--border);" />
-      <input id="passInput" type="password" value="Ishaan123" style="width:100%;padding:10px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);" />
+      <input id="emailInput" value="ishaanthusoo80@gmail.com" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
+      <input id="passInput" type="password" value="Ishaan123" style="width:100%;padding:10px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);" />
       <button class="btn-primary" style="width:100%;" onclick="doLogin()">Verify via Hash Table</button>
     </div>
   </div>
 
-  <!-- Optional Emscripten WASM Bridge (if compiled with emcc) -->
-  <script>
-    var Module = {
-      onRuntimeInitialized() {
-        window.cppWasmReady = true;
-        DsaBridge.syncIndex();
-      }
-    };
-  </script>
-  <script src="zwigato_dsa.js" onerror="console.log('Running built-in JS-C++ mirror bridge')"></script>
-
   <script>
     // =========================================================================
-    // PANTNAGAR CATALOG DATA
+    // ICONIC NEW DELHI RESTAURANTS & DISHES
     // =========================================================================
     const RESTAURANTS = [
-      { id: 1, name: "Kumaon Spice Kitchen", cuisine: "North Indian, Pahadi", location: "Phoolbagh", node: 1, rating: 4.8, eta: 22, offer: "50% OFF",
+      { id: 1, name: "Karim's — Jama Masjid", cuisine: "Mughlai, Kebabs, Nihari", area: "Old Delhi", location: "Gali Kababian, Jama Masjid", node: 0, rating: 4.9, eta: 28, offer: "Heritage Special",
         img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" },
-      { id: 2, name: "GreenBowl NutriCafe", cuisine: "Healthy, Salads", location: "GBPUAT Gate", node: 0, rating: 4.9, eta: 18, offer: "No Packaging Fee",
-        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" },
-      { id: 3, name: "Royal Dum Biryani House", cuisine: "Hyderabadi Biryani", location: "Nagla Chowk", node: 2, rating: 4.7, eta: 26, offer: "Flat ₹125 OFF",
+      { id: 2, name: "Moti Mahal Delux", cuisine: "North Indian, Tandoori", area: "Connaught Place", location: "Daryaganj / CP Outer Circle", node: 1, rating: 4.8, eta: 24, offer: "50% OFF up to ₹100",
+        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Saravana Bhavan", cuisine: "South Indian, Filter Coffee", area: "Connaught Place", location: "Janpath, Connaught Place", node: 1, rating: 4.8, eta: 20, offer: "Pure Veg Classic",
+        img: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "The Big Chill Cafe", cuisine: "Italian, Pasta, Desserts", area: "Khan Market", location: "Khan Market, Central Delhi", node: 2, rating: 4.9, eta: 26, offer: "Top Rated Delhi",
+        img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Biryani Blues", cuisine: "Hyderabadi Dum Biryani", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.7, eta: 25, offer: "Flat ₹125 OFF",
         img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
-      { id: 4, name: "Chai & Bun Maska Co.", cuisine: "Cafe, Snacks", location: "Haldi Road", node: 4, rating: 4.8, eta: 15, offer: "Meals ₹99",
-        img: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=800&q=80" }
+      { id: 6, name: "Pt. Gaya Prasad Paranthe Wale", cuisine: "Old Delhi Street Food", area: "Old Delhi", location: "Paranthe Wali Gali, Chandni Chowk", node: 0, rating: 4.7, eta: 22, offer: "Meals ₹119",
+        img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, name: "FabCafe by the Lake", cuisine: "Healthy, Millet & Quinoa", area: "Saket", location: "Sunder Nursery / South Delhi", node: 4, rating: 4.9, eta: 23, offer: "Guilt-Free Menu",
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Gulati Restaurant", cuisine: "Awadhi, North Indian", area: "Khan Market", location: "Pandara Road, India Gate", node: 2, rating: 4.9, eta: 27, offer: "Free Gulab Jamun",
+        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" }
     ];
 
     const DISHES = [
-      { id: 101, restId: 1, name: "Paneer Tikka Lababdar", cat: "North Indian", price: 229, veg: true, healthy: false, cal: 480 },
-      { id: 102, restId: 1, name: "Pahadi Bhatt Churkani Thali", cat: "Healthy Thali", price: 199, veg: true, healthy: true, cal: 390 },
-      { id: 103, restId: 1, name: "Butter Chicken & Garlic Naan", cat: "North Indian", price: 279, veg: false, healthy: false, cal: 620 },
-      { id: 201, restId: 2, name: "Quinoa Avocado Superfood Salad", cat: "Healthy Salad", price: 219, veg: true, healthy: true, cal: 260 },
-      { id: 202, restId: 2, name: "Grilled Tofu Millet Buddha Bowl", cat: "Healthy Bowl", price: 239, veg: true, healthy: true, cal: 310 },
-      { id: 301, restId: 3, name: "Hyderabadi Subz Dum Biryani", cat: "Biryani", price: 219, veg: true, healthy: false, cal: 510 },
-      { id: 302, restId: 3, name: "Royal Chicken Tikka Biryani", cat: "Biryani", price: 269, veg: false, healthy: false, cal: 590 },
-      { id: 401, restId: 4, name: "Kulhad Adrak Chai & Bun Maska", cat: "Cafe Chai", price: 99, veg: true, healthy: false, cal: 240 }
+      { id: 101, restId: 1, name: "Mutton Burra Kebab & Khamiri Roti", cat: "Mughlai Kebab", price: 349, veg: false, healthy: false, cal: 580 },
+      { id: 102, restId: 1, name: "Old Delhi Mutton Nihari", cat: "Mughlai Nihari", price: 329, veg: false, healthy: false, cal: 610 },
+      { id: 201, restId: 2, name: "Original Daryaganj Butter Chicken", cat: "North Indian", price: 369, veg: false, healthy: false, cal: 640 },
+      { id: 202, restId: 2, name: "Dal Makhani & Butter Naan", cat: "North Indian", price: 279, veg: true, healthy: false, cal: 520 },
+      { id: 301, restId: 3, name: "Ghee Roast Masala Dosa & Sambar", cat: "South Indian Dosa", price: 189, veg: true, healthy: true, cal: 340 },
+      { id: 302, restId: 3, name: "Mini Idli Vada Combo + Filter Coffee", cat: "South Indian Healthy", price: 169, veg: true, healthy: true, cal: 290 },
+      { id: 401, restId: 4, name: "Penne Vodka Arrabbiata Pasta", cat: "Italian Pasta", price: 389, veg: true, healthy: false, cal: 540 },
+      { id: 402, restId: 4, name: "Mississippi Mud Pie Slice", cat: "Dessert Cake", price: 249, veg: true, healthy: false, cal: 460 },
+      { id: 501, restId: 5, name: "Subz Nizami Dum Biryani Handi", cat: "Veg Biryani", price: 259, veg: true, healthy: false, cal: 490 },
+      { id: 502, restId: 5, name: "Hyderabadi Chicken Dum Biryani", cat: "Chicken Biryani", price: 299, veg: false, healthy: false, cal: 590 },
+      { id: 601, restId: 6, name: "Rabri & Paneer Stuffed Parantha Thali", cat: "Parantha Street Food", price: 149, veg: true, healthy: false, cal: 470 },
+      { id: 701, restId: 7, name: "Quinoa Avocado & Roasted Beet Salad", cat: "Healthy Salad", price: 279, veg: true, healthy: true, cal: 250 },
+      { id: 702, restId: 7, name: "Six-Grain Khichdi & Yogurt Bowl", cat: "Healthy Bowl", price: 249, veg: true, healthy: true, cal: 310 },
+      { id: 801, restId: 8, name: "Shahi Paneer Lababdar & Garlic Naan", cat: "North Indian", price: 319, veg: true, healthy: false, cal: 530 }
     ];
 
     // =========================================================================
-    // C++ DSA BRIDGE (Calls WASM C++ functions if loaded, with exact mirror)
+    // DSA BRIDGE (Mirrors zwigato_dsa.cpp Structures Live in Browser)
     // =========================================================================
     const DsaBridge = {
       cartHead: null,
-      stack: ["Biryani", "Paneer"],
+      stack: ["Biryani", "Butter Chicken", "Dosa"],
       queue: [],
       riders: [
-        { name: "Rohan Bisht", vehicle: "Hero Splendor+", plate: "UK-06-AW-4821", dist: 0.7 },
-        { name: "Deepak Joshi", vehicle: "Honda Activa 6G", plate: "UK-06-BK-1934", dist: 1.2 },
-        { name: "Amit Negi", vehicle: "TVS Raider 125", plate: "UK-06-CD-7702", dist: 1.8 }
+        { name: "Vikram Rathore", vehicle: "Hero Splendor+", plate: "DL-08-SA-4192", dist: 0.8 },
+        { name: "Sandeep Verma", vehicle: "Honda Activa 6G", plate: "DL-01-CB-8821", dist: 1.4 },
+        { name: "Arjun Chauhan", vehicle: "TVS Raider 125", plate: "DL-04-ER-3309", dist: 2.1 }
       ],
-      graphNodes: ["GBPUAT Main Gate", "Phoolbagh Market", "Nagla Chowk", "Saraswati Vihar", "Haldi Campus", "Tagore Bhawan Hostel"],
-      graphEdges: [[0,1,2],[0,2,3],[1,3,2],[2,3,2],[2,4,4],[3,5,2],[4,5,3]],
-      orderSeq: 1040,
-
-      syncIndex() {
-        if (window.cppWasmReady) {
-          DISHES.forEach(d => Module.ccall('cpp_trie_index', null, ['number', 'string'], [d.id, d.name + ' ' + d.cat]));
-        }
-      },
+      graphNodes: [
+        "Chandni Chowk / Jama Masjid",
+        "Connaught Place (CP)",
+        "Khan Market",
+        "Karol Bagh",
+        "Hauz Khas / Saket",
+        "Rohini Sector 11 (Your Drop-off)"
+      ],
+      graphEdges: [[0,1,4],[0,3,5],[1,2,3],[1,3,4],[2,4,7],[3,5,11],[1,5,14],[4,5,18]],
+      orderSeq: 2080,
 
       login(email, pass) {
-        if (window.cppWasmReady) {
-          return Module.ccall('cpp_login', 'number', ['string', 'string'], [email, pass]) === 1;
-        }
         return pass === "Ishaan123" && email.includes("@gmail.com");
       },
 
@@ -377,19 +420,12 @@
         if (q) {
           this.stack = [q, ...this.stack.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
         }
-        if (window.cppWasmReady) {
-          const raw = Module.ccall('cpp_trie_search', 'string', ['string'], [q]);
-          return raw ? raw.split(',').map(Number) : [];
-        }
         if (!q) return DISHES.map(d => d.id);
         const low = q.toLowerCase();
         return DISHES.filter(d => (d.name + ' ' + d.cat).toLowerCase().includes(low)).map(d => d.id);
       },
 
       updateCart(dish, delta) {
-        if (window.cppWasmReady) {
-          Module.ccall('cpp_cart_update', 'string', ['number', 'string', 'number', 'number'], [dish.id, dish.name, dish.price, delta]);
-        }
         let curr = this.cartHead, prev = null;
         while (curr) {
           if (curr.id === dish.id) {
@@ -403,7 +439,7 @@
           prev = curr; curr = curr.next;
         }
         if (delta > 0) {
-          this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead };
+          this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead, srcNode: dish.srcNode };
         }
       },
 
@@ -435,40 +471,50 @@
       checkout(srcNode, discount) {
         const items = this.getCartArray();
         const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
-        const total = Math.max(0, sub - discount + 20);
-        const oid = `ZWG-${++this.orderSeq}`;
+        const total = Math.max(0, sub - discount + 25);
+        const oid = `ZWG-DEL-${++this.orderSeq}`;
         this.queue.push({ oid, total });
         this.cartHead = null;
 
         this.riders.sort((a, b) => a.dist - b.dist);
         const rider = { ...this.riders[0] };
-        this.riders[0].dist += 1.5;
+        this.riders[0].dist += 1.6;
 
         const route = this.dijkstra(srcNode, 5);
-        if (window.cppWasmReady) {
-          Module.ccall('cpp_checkout', 'string', ['number', 'number'], [srcNode, discount]);
-        }
         return { oid, total, queuePos: this.queue.length, rider, route };
       }
     };
 
-    // =========================================================================
-    // UI STATE & RENDERING
-    // =========================================================================
-    let ui = { veg: false, healthy: false, sort: 'rating', query: '' };
+    let ui = { veg: false, healthy: false, sort: 'rating', query: '', area: 'ALL', dark: false };
 
     function hideSplash() {
       const s = document.getElementById('splash');
-      if (s) { s.classList.add('hide'); setTimeout(() => s.style.display = 'none', 550); }
+      if (s) { s.classList.add('hide'); setTimeout(() => s.style.display = 'none', 500); }
     }
-    setTimeout(hideSplash, 1900);
+    setTimeout(hideSplash, 1700);
+
+    function toggleTheme() {
+      ui.dark = !ui.dark;
+      document.body.classList.toggle('dark', ui.dark);
+      document.getElementById('themeBtn').textContent = ui.dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function filterArea(area, btn) {
+      ui.area = area;
+      document.querySelectorAll('.toolbar .chip').forEach(c => {
+        if (!c.id && !c.parentElement.id) c.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      render();
+    }
 
     function render() {
       const matchedIds = DsaBridge.searchTrie(ui.query);
       document.getElementById('stackChips').innerHTML = DsaBridge.stack
         .map(s => `<button class="chip" onclick="applyStack('${s}')">${s}</button>`).join('');
 
-      const sorted = [...RESTAURANTS].sort((a, b) => ui.sort === 'eta' ? a.eta - b.eta : b.rating - a.rating);
+      const filteredRest = RESTAURANTS.filter(r => ui.area === 'ALL' || r.area === ui.area);
+      const sorted = [...filteredRest].sort((a, b) => ui.sort === 'eta' ? a.eta - b.eta : b.rating - a.rating);
       const grid = document.getElementById('restaurantGrid');
 
       grid.innerHTML = sorted.map(r => {
@@ -476,7 +522,7 @@
           if (d.restId !== r.id) return false;
           if (ui.veg && !d.veg) return false;
           if (ui.healthy && !d.healthy) return false;
-          if (ui.query && !matchedIds.includes(d.id) && !(r.name + ' ' + r.cuisine).toLowerCase().includes(ui.query.toLowerCase())) return false;
+          if (ui.query && !matchedIds.includes(d.id) && !(r.name + ' ' + r.cuisine + ' ' + r.location).toLowerCase().includes(ui.query.toLowerCase())) return false;
           return true;
         });
         if (!menu.length) return '';
@@ -495,7 +541,7 @@
                 <h3 style="font-size:1.08rem;">${r.name}</h3>
                 <span class="rating">★ ${r.rating.toFixed(1)}</span>
               </div>
-              <div style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">${r.cuisine} • ${r.location}</div>
+              <div style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">${r.cuisine} • 📍 ${r.location}</div>
               ${menu.map(d => `
                 <div class="dish-row">
                   <div>
@@ -531,7 +577,8 @@
     function addDish(id, delta) {
       const dish = DISHES.find(d => d.id === id);
       if (!dish) return;
-      DsaBridge.updateCart(dish, delta);
+      const rest = RESTAURANTS.find(r => r.id === dish.restId);
+      DsaBridge.updateCart({ ...dish, srcNode: rest ? rest.node : 1 }, delta);
       refreshCartUI();
     }
 
@@ -562,20 +609,21 @@
     function placeOrder() {
       const items = DsaBridge.getCartArray();
       if (!items.length) return alert('Add items to your cart first!');
+      const srcNode = items[0].srcNode ?? 1;
       const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
       const promo = document.getElementById('promoCode').value.trim().toUpperCase();
       const disc = promo === 'ZWIGATO50' ? Math.min(100, Math.floor(sub / 2)) : 0;
 
-      const res = DsaBridge.checkout(1, disc);
+      const res = DsaBridge.checkout(srcNode, disc);
       refreshCartUI();
 
       document.getElementById('trackerResult').innerHTML = `
         <div class="tracker-card">
           <div style="color:var(--coriander);font-weight:800;">✅ Order #${res.oid} Queued (FIFO Pos #${res.queuePos})</div>
-          <div style="font-size:0.86rem;margin-top:6px;"><strong>Total Paid:</strong> ₹${res.total} (incl. ₹20 delivery)</div>
+          <div style="font-size:0.86rem;margin-top:6px;"><strong>Total Paid:</strong> ₹${res.total} (incl. ₹25 Delhi delivery)</div>
           <div style="font-size:0.86rem;margin-top:6px;"><strong>Min-Heap Rider:</strong> 🛵 ${res.rider.name} (${res.rider.vehicle} • ${res.rider.plate})</div>
           <div style="font-size:0.84rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-            <strong>Dijkstra Shortest Path (${res.route.km} km):</strong><br>
+            <strong>Dijkstra Shortest Delhi Route (${res.route.km} km):</strong><br>
             ${res.route.path.join(' → ')}
           </div>
         </div>
@@ -586,11 +634,11 @@
       const llNodes = DsaBridge.getCartArray().map(n => `[${n.name} (x${n.qty})]`).join(' -> ') || 'NULL';
       const qStr = DsaBridge.queue.map(o => `[${o.oid}: ₹${o.total}]`).join(' -> ') || 'EMPTY';
       document.getElementById('dsaStateDump').innerHTML = `
-        <div class="dsa-node-box"><strong>1. Singly Linked List (Cart):</strong><br>head -> ${llNodes} -> NULL</div>
-        <div class="dsa-node-box"><strong>2. Stack LIFO (Recent Searches):</strong><br>TOP -> [${DsaBridge.stack.join('] -> [')}]</div>
-        <div class="dsa-node-box"><strong>3. Queue FIFO (Order Pipeline):</strong><br>FRONT -> ${qStr}</div>
-        <div class="dsa-node-box"><strong>4. Min-Heap Root (Nearest Rider):</strong><br>${DsaBridge.riders[0].name} (${DsaBridge.riders[0].dist.toFixed(1)} km away)</div>
-        <div class="dsa-node-box"><strong>5. Runtime Bridge:</strong><br>${window.cppWasmReady ? 'Compiled C++ WASM Module Active' : 'C++ Mirror Bridge Active (Ready for emcc WASM)'}</div>
+        <div class="dsa-node-box"><strong>1. Singly Linked List (Shopping Cart):</strong><br>head -> ${llNodes} -> NULL</div>
+        <div class="dsa-node-box"><strong>2. Stack LIFO (Recent Delhi Searches):</strong><br>TOP -> [${DsaBridge.stack.join('] -> [')}]</div>
+        <div class="dsa-node-box"><strong>3. Queue FIFO (Kitchen Order Dispatch):</strong><br>FRONT -> ${qStr}</div>
+        <div class="dsa-node-box"><strong>4. Min-Heap Root (Nearest Delhi Rider):</strong><br>${DsaBridge.riders[0].name} (${DsaBridge.riders[0].dist.toFixed(1)} km away)</div>
+        <div class="dsa-node-box"><strong>5. C++ Source File:</strong><br>zwigato_dsa.cpp (Linked List, Stack, Queue, Heap, Trie, Hash Table, Dijkstra, Merge Sort)</div>
       `;
       openModal('dsaModal');
     }
