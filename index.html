@@ -9,30 +9,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --surface: rgba(255, 255, 255, 0.84);
-      --surface-strong: rgba(255, 255, 255, 0.97);
-      --nav-bg: rgba(255, 255, 255, 0.82);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-strong: rgba(255, 255, 255, 0.98);
+      --nav-bg: rgba(255, 255, 255, 0.84);
       --ink: #0F172A;
       --muted: #475569;
       --terracotta: #E50914;
       --saffron: #F59E0B;
       --coriander: #16A34A;
-      --border: rgba(15, 23, 42, 0.10);
-      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.18);
-      --input-bg: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.11);
+      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.22);
+      --input-bg: rgba(255, 255, 255, 0.96);
     }
 
     body.dark {
-      --surface: rgba(17, 22, 34, 0.80);
-      --surface-strong: rgba(20, 26, 40, 0.97);
-      --nav-bg: rgba(11, 15, 24, 0.84);
+      --surface: rgba(17, 22, 34, 0.84);
+      --surface-strong: rgba(20, 26, 40, 0.98);
+      --nav-bg: rgba(11, 15, 24, 0.86);
       --ink: #F8FAFC;
       --muted: #94A3B8;
       --border: rgba(255, 255, 255, 0.12);
       --shadow-sm: 0 8px 26px rgba(0, 0, 0, 0.45);
       --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.72);
-      --input-bg: rgba(26, 33, 48, 0.95);
+      --input-bg: rgba(26, 33, 48, 0.96);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,35 +50,18 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* =====================================================================
-       NETFLIX-STYLE CINEMATIC FOLDED-RIBBON INTRO OVERLAY
-       ===================================================================== */
+    /* Netflix-Style Intro Overlay */
     #introOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      opacity: 1;
+      position: fixed; inset: 0; z-index: 9999; background: #000000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; opacity: 1;
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #introOverlay.done {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
+    #introOverlay.done { opacity: 0; transform: scale(1.06); pointer-events: none; }
     .intro-aura {
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
+      position: absolute; width: 380px; height: 380px; border-radius: 50%;
       background: radial-gradient(circle, rgba(229, 9, 20, 0.42) 0%, rgba(138, 8, 14, 0.16) 50%, transparent 72%);
-      animation: auraPulse 1.8s ease-out forwards;
-      pointer-events: none;
+      animation: auraPulse 1.8s ease-out forwards; pointer-events: none;
     }
     @keyframes auraPulse {
       0% { transform: scale(0.4); opacity: 0; }
@@ -86,8 +69,7 @@
       100% { transform: scale(1.35); opacity: 0.75; }
     }
     .intro-logo {
-      position: relative;
-      z-index: 2;
+      position: relative; z-index: 2;
       filter: drop-shadow(0 20px 48px rgba(229, 9, 20, 0.65));
       animation: netflixRibbonReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -97,16 +79,9 @@
       100% { transform: scale(1); opacity: 1; }
     }
     .intro-title {
-      position: relative;
-      z-index: 2;
-      margin-top: 14px;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      padding-left: 0.22em;
-      color: #FFFFFF;
-      text-shadow: 0 4px 24px rgba(229, 9, 20, 0.5);
+      position: relative; z-index: 2; margin-top: 14px;
+      font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800;
+      letter-spacing: 0.22em; padding-left: 0.22em; color: #FFFFFF;
       animation: titleReveal 1s ease-out forwards;
     }
     @keyframes titleReveal {
@@ -114,14 +89,9 @@
       100% { opacity: 1; transform: translateY(0); letter-spacing: 0.22em; }
     }
     .intro-sub {
-      position: relative;
-      z-index: 2;
-      margin-top: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
+      position: relative; z-index: 2; margin-top: 8px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255, 255, 255, 0.7);
       animation: subFade 1.1s ease-out forwards;
     }
     @keyframes subFade {
@@ -130,45 +100,25 @@
       100% { opacity: 1; transform: translateY(0); }
     }
     .intro-bar-track {
-      position: relative;
-      z-index: 2;
-      width: 180px;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 22px;
+      position: relative; z-index: 2; width: 180px; height: 3px;
+      background: rgba(255, 255, 255, 0.14); border-radius: 999px;
+      overflow: hidden; margin-top: 22px;
     }
     .intro-bar-fill {
-      height: 100%;
-      width: 0%;
+      height: 100%; width: 0%;
       background: linear-gradient(90deg, #8A080E, #E50914);
       animation: barFill 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
-    @keyframes barFill {
-      to { width: 100%; }
-    }
+    @keyframes barFill { to { width: 100%; } }
     .skip-intro-btn {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      z-index: 3;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: 0.2s;
+      position: absolute; top: 22px; right: 22px; z-index: 3;
+      background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.20); padding: 7px 15px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
     .skip-intro-btn:hover { background: #E50914; color: #fff; border-color: #E50914; }
 
-    /* =====================================================================
-       WEATHER BACKGROUND & MAIN UI
-       ===================================================================== */
+    /* Weather Background & Nav */
     #weatherScene {
       position: fixed; inset: 0; z-index: -3; pointer-events: none;
       transition: background 1.2s ease;
@@ -184,11 +134,8 @@
 
     header {
       position: sticky; top: 0; z-index: 150;
-      background: var(--nav-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
+      background: var(--nav-bg); backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border); padding: 12px 24px;
     }
     .nav-inner {
       max-width: 1300px; margin: 0 auto;
@@ -200,28 +147,21 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 13px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
-      backdrop-filter: blur(12px);
-      color: var(--ink);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      color: var(--ink); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
     .pill:hover { transform: translateY(-1px); border-color: rgba(229, 9, 20, 0.45); }
-    .pill.veg-on { background: #DCFCE7; color: #15803D; border-color: #86EFAC; }
+    .pill.veg-on { background: #DCFCE7; color: #15803D; border-color: #22C55E; }
     .pill.healthy-on { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
     .pill.weather-pill {
       border-color: rgba(229, 9, 20, 0.42);
       background: linear-gradient(135deg, rgba(229,9,20,0.14), rgba(245,158,11,0.16));
     }
 
-    .search-wrap { flex: 1; min-width: 240px; position: relative; }
+    .search-wrap { flex: 1; min-width: 220px; position: relative; }
     .search-box {
       display: flex; align-items: center; gap: 8px;
       background: var(--input-bg); border: 1.5px solid var(--border);
       border-radius: 14px; padding: 8px 14px; box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .search-box:focus-within {
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.14);
     }
     .search-box input {
       border: none; outline: none; width: 100%; font-size: 0.9rem;
@@ -233,17 +173,14 @@
       border: 1px solid var(--border); border-radius: 18px;
       box-shadow: var(--shadow-lg); z-index: 250;
       max-height: 390px; overflow-y: auto; display: none;
-      backdrop-filter: blur(22px);
     }
     .dd-section-title {
       font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted);
-      padding: 10px 14px 4px;
+      letter-spacing: 0.08em; color: var(--muted); padding: 10px 14px 4px;
     }
     .dd-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
     }
     .dd-item:hover { background: rgba(229, 9, 20, 0.09); }
     .dd-item:last-child { border-bottom: none; }
@@ -252,23 +189,20 @@
 
     .hero {
       background: linear-gradient(135deg, rgba(185, 12, 22, 0.92) 0%, rgba(229, 9, 20, 0.90) 55%, rgba(245, 158, 11, 0.88) 100%);
-      color: #fff; border-radius: 24px; padding: 30px 34px; margin-bottom: 22px;
+      color: #fff; border-radius: 24px; padding: 28px 32px; margin-bottom: 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .hero-eyebrow {
       font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.12em; opacity: 0.9; margin-bottom: 4px;
     }
-    .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.05rem; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; margin-bottom: 6px; }
     .quick-cravings { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
     .craving-pill {
       background: rgba(255, 255, 255, 0.18); color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.30); padding: 5px 13px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     .craving-pill:hover { background: #fff; color: var(--terracotta); }
 
@@ -293,49 +227,60 @@
     #searchBanner {
       display: none; margin-bottom: 18px; padding: 12px 18px;
       border-radius: 16px; background: var(--surface-strong);
-      backdrop-filter: blur(14px); border: 1.5px solid var(--terracotta);
+      border: 1.5px solid var(--terracotta);
       justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       font-size: 0.88rem;
     }
 
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px;
     }
     .card {
       background: var(--surface); border-radius: 22px; overflow: hidden;
       backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer; display: flex; flex-direction: column;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .cover { position: relative; height: 185px; overflow: hidden; background: #1e293b; }
-    .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(229, 9, 20, 0.38); }
+    .cover { position: relative; height: 180px; overflow: hidden; background: #1e293b; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .card:hover .cover img { transform: scale(1.04); }
     .scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.80), transparent 55%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent 55%);
       display: flex; align-items: flex-end; justify-content: space-between;
       padding: 12px 16px; color: #fff;
     }
-    .card-body { padding: 18px; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .rating {
       background: var(--coriander); color: #fff; font-weight: 700;
       font-size: 0.78rem; padding: 3px 9px; border-radius: 8px;
     }
+    .pure-veg-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC;
+      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .card-footer-cta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 800; color: var(--terracotta);
+    }
 
     .dish-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 8px; border-top: 1px solid var(--border); border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 10px; border-bottom: 1px solid var(--border); border-radius: 10px;
     }
+    .dish-row:last-child { border-bottom: none; }
     .dish-row.match-highlight {
       background: rgba(229, 9, 20, 0.10);
       border: 1px solid rgba(229, 9, 20, 0.36);
-      margin-top: 4px;
+      margin-bottom: 6px;
     }
     .dot {
       display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--coriander);
-      border-radius: 3px; position: relative; margin-right: 6px;
+      border-radius: 3px; position: relative; margin-right: 6px; vertical-align: middle;
     }
     .dot::after {
       content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--coriander);
@@ -349,8 +294,8 @@
     .btn-add {
       background: rgba(229, 9, 20, 0.11); color: var(--terracotta);
       border: 1px solid rgba(229, 9, 20, 0.36);
-      font-weight: 800; font-size: 0.78rem; padding: 6px 14px; border-radius: 10px; cursor: pointer;
-      transition: 0.18s;
+      font-weight: 800; font-size: 0.78rem; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      transition: 0.18s; white-space: nowrap;
     }
     .btn-add:hover { background: var(--terracotta); color: #fff; }
 
@@ -369,9 +314,7 @@
     }
     .btn-primary:hover { filter: brightness(1.06); }
 
-    /* =====================================================================
-       FLOATING CHATBOT WIDGET
-       ===================================================================== */
+    /* Chatbot Widget */
     .chat-fab {
       position: fixed; bottom: 20px; right: 22px; z-index: 240;
       width: 56px; height: 56px; border-radius: 50%;
@@ -379,18 +322,13 @@
       color: #fff; border: 2px solid rgba(255,255,255,0.32);
       box-shadow: var(--shadow-lg); font-size: 1.45rem;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s ease;
     }
-    .chat-fab:hover { transform: scale(1.07); }
-
     .chat-panel {
       position: fixed; bottom: 88px; right: 22px; z-index: 260;
       width: min(370px, 92vw); height: 470px;
       background: var(--surface-strong); color: var(--ink);
-      backdrop-filter: blur(22px);
       border: 1px solid var(--border); border-radius: 22px;
-      box-shadow: var(--shadow-lg);
-      display: none; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg); display: none; flex-direction: column; overflow: hidden;
     }
     .chat-header {
       background: linear-gradient(135deg, #8A080E, #E50914);
@@ -411,15 +349,12 @@
       background: var(--terracotta); color: #fff;
       padding: 10px 13px; border-radius: 14px 14px 4px 14px; font-weight: 600;
     }
-    .chat-prompts {
-      display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 8px;
-    }
+    .chat-prompts { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 8px; }
     .chat-prompt-chip {
       font-size: 0.72rem; font-weight: 700; padding: 4px 9px;
       border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface); color: var(--ink); cursor: pointer;
     }
-    .chat-prompt-chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .chat-input-row {
       display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border);
       background: var(--surface);
@@ -432,32 +367,30 @@
 
     /* Modals */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
       z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
       background: var(--surface-strong); color: var(--ink);
-      backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      width: min(620px, 96vw); border-radius: 22px;
-      padding: 24px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border); width: min(660px, 96vw);
+      border-radius: 22px; padding: 24px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    }
+    .menu-hero-banner {
+      display: flex; gap: 14px; align-items: center;
+      padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .menu-hero-banner img {
+      width: 84px; height: 84px; object-fit: cover; border-radius: 14px; flex-shrink: 0;
     }
     .tracker-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px; margin-top: 16px;
     }
-    .bill-table {
-      width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem;
-    }
+    .bill-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
     .bill-table td { padding: 5px 0; }
     .bill-table td:last-child { text-align: right; font-weight: 600; }
-    .bill-total td {
-      border-top: 1px solid var(--border); padding-top: 8px; font-weight: 800; font-size: 0.96rem;
-    }
-    .status-steps {
-      display: flex; justify-content: space-between; gap: 6px; margin: 12px 0;
-      font-size: 0.74rem; font-weight: 700;
-    }
+    .bill-total td { border-top: 1px solid var(--border); padding-top: 8px; font-weight: 800; font-size: 0.96rem; }
+    .status-steps { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0; font-size: 0.74rem; font-weight: 700; }
     .status-step {
       flex: 1; text-align: center; padding: 6px 4px; border-radius: 8px;
       background: rgba(22, 163, 74, 0.14); color: var(--coriander);
@@ -467,26 +400,22 @@
 </head>
 <body>
 
-  <!-- Netflix-Style Intro Screen with Direct Inline Folded-Ribbon "Z" SVG -->
+  <!-- Netflix-Style Intro Screen -->
   <div id="introOverlay">
     <button class="skip-intro-btn" type="button" onclick="dismissIntro()">Skip Intro ›</button>
     <div class="intro-aura"></div>
     <svg class="intro-logo" width="132" height="132" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="introNfDiag" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#8A080E"/>
-          <stop offset="48%" stop-color="#B1060F"/>
-          <stop offset="52%" stop-color="#E50914"/>
-          <stop offset="100%" stop-color="#FF1E27"/>
+          <stop offset="0%" stop-color="#8A080E"/><stop offset="48%" stop-color="#B1060F"/>
+          <stop offset="52%" stop-color="#E50914"/><stop offset="100%" stop-color="#FF1E27"/>
         </linearGradient>
         <linearGradient id="introNfTop" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#78060B"/>
-          <stop offset="75%" stop-color="#A1070E"/>
+          <stop offset="0%" stop-color="#78060B"/><stop offset="75%" stop-color="#A1070E"/>
           <stop offset="100%" stop-color="#540307"/>
         </linearGradient>
         <linearGradient id="introNfBot" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#B80710"/>
-          <stop offset="30%" stop-color="#E50914"/>
+          <stop offset="0%" stop-color="#B80710"/><stop offset="30%" stop-color="#E50914"/>
           <stop offset="100%" stop-color="#FF242E"/>
         </linearGradient>
       </defs>
@@ -531,19 +460,15 @@
         <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="background:#000;border-radius:12px;padding:3px;">
           <defs>
             <linearGradient id="navNfDiag" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8A080E"/>
-              <stop offset="48%" stop-color="#B1060F"/>
-              <stop offset="52%" stop-color="#E50914"/>
-              <stop offset="100%" stop-color="#FF1E27"/>
+              <stop offset="0%" stop-color="#8A080E"/><stop offset="48%" stop-color="#B1060F"/>
+              <stop offset="52%" stop-color="#E50914"/><stop offset="100%" stop-color="#FF1E27"/>
             </linearGradient>
             <linearGradient id="navNfTop" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#78060B"/>
-              <stop offset="75%" stop-color="#A1070E"/>
+              <stop offset="0%" stop-color="#78060B"/><stop offset="75%" stop-color="#A1070E"/>
               <stop offset="100%" stop-color="#540307"/>
             </linearGradient>
             <linearGradient id="navNfBot" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#B80710"/>
-              <stop offset="30%" stop-color="#E50914"/>
+              <stop offset="0%" stop-color="#B80710"/><stop offset="30%" stop-color="#E50914"/>
               <stop offset="100%" stop-color="#FF242E"/>
             </linearGradient>
           </defs>
@@ -556,11 +481,9 @@
         <span class="brand-name">Zwigato</span>
       </a>
 
-      <button class="pill" type="button" onclick="replayIntro()" title="Replay the Netflix-style Zwigato intro">
-        🎬 Intro
-      </button>
+      <button class="pill" type="button" onclick="replayIntro()">🎬 Intro</button>
 
-      <button id="weatherPill" class="pill weather-pill" type="button" onclick="cycleWeatherDemo()" title="Live New Delhi Weather (Click to preview weather modes)">
+      <button id="weatherPill" class="pill weather-pill" type="button" onclick="cycleWeatherDemo()">
         🌤️ New Delhi: Syncing...
       </button>
 
@@ -568,7 +491,7 @@
         <div class="search-box">
           <span>🔍</span>
           <input id="searchInput" type="text" autocomplete="off"
-                 placeholder="Search Burger King, Pizza Hut, Domino's, Biryani, Butter Chicken..."
+                 placeholder="Search Haldiram's, Burger King, Pizza Hut, Biryani, Dosa..."
                  oninput="onSearchInput()"
                  onfocus="onSearchFocus()"
                  onkeydown="if(event.key==='Enter'){ commitSearchToStack(); hideDropdown(); }" />
@@ -577,7 +500,8 @@
         <div id="searchDropdown" class="search-dropdown"></div>
       </div>
 
-      <button id="vegBtn" class="pill" type="button" onclick="toggleVeg()">🟢 Pure Veg</button>
+      <!-- Only Veg toggle: shows 100% Pure Veg restaurants -->
+      <button id="vegBtn" class="pill" type="button" onclick="toggleVeg()">🟢 Only Veg</button>
       <button id="healthyBtn" class="pill" type="button" onclick="toggleHealthy()">🥗 Healthy</button>
       <button id="themeBtn" class="pill" type="button" onclick="toggleTheme()">🌙 Dark</button>
       <button id="userPill" class="pill" type="button" onclick="openModal('authModal')">👤 ishaanthusoo80@gmail.com</button>
@@ -588,19 +512,19 @@
     <section class="hero">
       <div style="flex:1;min-width:260px;">
         <div class="hero-eyebrow">New Delhi NCR Hyperlocal Delivery</div>
-        <h1>Iconic Flavors &amp; Leading Chains Across New Delhi</h1>
+        <h1>Click Any Restaurant to Open Full Menu</h1>
         <p id="weatherBannerText">Synchronizing live New Delhi weather • Apply code <strong>ZWIGATO50</strong> for 50% OFF.</p>
         <div class="quick-cravings">
           <span style="font-size:0.78rem;opacity:0.92;align-self:center;font-weight:600;">Popular Searches:</span>
+          <button class="craving-pill" type="button" onclick="quickSearch('Chole Bhature')">🫓 Chole Bhature</button>
           <button class="craving-pill" type="button" onclick="quickSearch('Burger')">🍔 Burgers</button>
           <button class="craving-pill" type="button" onclick="quickSearch('Pizza')">🍕 Pizzas</button>
           <button class="craving-pill" type="button" onclick="quickSearch('Biryani')">🍛 Dum Biryani</button>
-          <button class="craving-pill" type="button" onclick="quickSearch('Butter Chicken')">🍗 Butter Chicken</button>
           <button class="craving-pill" type="button" onclick="quickSearch('Dosa')">🥞 Masala Dosa</button>
-          <button class="craving-pill" type="button" onclick="quickSearch('Whopper')">👑 Whopper</button>
+          <button class="craving-pill" type="button" onclick="quickSearch('Paneer')">🧀 Paneer</button>
         </div>
       </div>
-      <div style="font-size:2.8rem;">🍔🍕🍛</div>
+      <div style="font-size:2.8rem;">🥗🍛🍕</div>
     </section>
 
     <section class="toolbar" id="areaToolbar">
@@ -622,7 +546,7 @@
     <div id="searchBanner">
       <span id="searchBannerText"></span>
       <div style="display:flex;gap:8px;">
-        <button id="resetFilterHintBtn" class="chip" type="button" style="display:none;" onclick="resetAllFilters()">Reset Locality/Dietary Filters</button>
+        <button id="resetFilterHintBtn" class="chip" type="button" style="display:none;" onclick="resetAllFilters()">Reset Filters</button>
         <button class="chip" type="button" onclick="clearSearch()">Clear Search ✕</button>
       </div>
     </div>
@@ -630,6 +554,18 @@
     <section id="restaurantGrid" class="grid"></section>
   </main>
 
+  <!-- Restaurant Full Menu Modal (Opens on Clicking Any Restaurant) -->
+  <div id="menuModal" class="backdrop" onclick="if(event.target===this) closeModal('menuModal')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--terracotta);">Full Restaurant Menu</span>
+        <button type="button" onclick="closeModal('menuModal')" style="border:none;background:none;font-size:1.35rem;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <div id="menuModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Cart Bar -->
   <div id="cartBar" class="cart-bar">
     <div>
       <div id="cartSummary" style="font-weight:800;">0 Items • ₹0</div>
@@ -638,36 +574,34 @@
     <button class="btn-primary" type="button" onclick="openCheckout()">Review Order &amp; Track →</button>
   </div>
 
-  <button class="chat-fab" type="button" onclick="toggleChat()" title="Chat with Zwigato Delhi Assistant">💬</button>
-
+  <!-- Floating Chatbot -->
+  <button class="chat-fab" type="button" onclick="toggleChat()">💬</button>
   <div id="chatPanel" class="chat-panel">
     <div class="chat-header">
       <div>
         <div style="font-weight:800;font-size:0.95rem;">Zwigato Delhi Concierge</div>
-        <div style="font-size:0.72rem;opacity:0.9;">Ask about burgers, pizza, veg, offers &amp; Delhi spots</div>
+        <div style="font-size:0.72rem;opacity:0.9;">Ask about pure veg spots, menus, pizza &amp; offers</div>
       </div>
       <button type="button" onclick="toggleChat()" style="border:none;background:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
     </div>
-
     <div id="chatMessages" class="chat-messages">
       <div class="msg-bot">
-        Namaste! Looking for something specific across New Delhi today? Ask me about <strong>burgers</strong>, <strong>pizzas</strong>, <strong>Old Delhi classics</strong>, or promo code <strong>ZWIGATO50</strong>.
+        Namaste! Click any restaurant card to see its full menu, or turn on <strong>Only Veg</strong> for 100% pure-veg Delhi restaurants.
       </div>
     </div>
-
     <div class="chat-prompts">
+      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Show only veg restaurants')">🟢 Only Veg</button>
       <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Best burgers in Delhi')">🍔 Burgers</button>
       <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Where can I get pizza?')">🍕 Pizza</button>
-      <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Old Delhi specialties')">🕌 Old Delhi</button>
       <button class="chat-prompt-chip" type="button" onclick="sendChatPrompt('Promo code & delivery')">🎟️ Offers</button>
     </div>
-
     <div class="chat-input-row">
       <input id="chatInput" type="text" placeholder="Ask Zwigato assistant..." onkeydown="if(event.key==='Enter') sendChat()" />
       <button class="btn-primary" type="button" style="padding:8px 14px;" onclick="sendChat()">Send</button>
     </div>
   </div>
 
+  <!-- Checkout Modal -->
   <div id="checkoutModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -683,6 +617,7 @@
     </div>
   </div>
 
+  <!-- Login Modal -->
   <div id="authModal" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -702,7 +637,6 @@
       if (!p) return;
       p.style.display = p.style.display === 'flex' ? 'none' : 'flex';
     }
-
     function appendChatMsg(text, sender) {
       const box = document.getElementById('chatMessages');
       if (!box) return;
@@ -712,9 +646,12 @@
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
-
     function replyToChat(q) {
       const low = q.toLowerCase();
+      if (low.includes('only veg') || low.includes('pure veg')) {
+        if (!ui.veg) toggleVeg();
+        return 'Enabled <strong>Only Veg</strong> mode—showing all 100% pure-veg restaurants across New Delhi!';
+      }
       if (low.includes('burger') || low.includes('whopper') || low.includes('zinger')) {
         quickSearch('Burger');
         return 'Filtered to burger spots across Delhi—including <strong>Burger King</strong>, <strong>McDonald\'s</strong>, and <strong>KFC</strong>!';
@@ -723,25 +660,16 @@
         quickSearch('Pizza');
         return 'Showing pizza favorites from <strong>Pizza Hut</strong>, <strong>Domino\'s Pizza</strong>, and <strong>The Big Chill Cafe</strong>!';
       }
-      if (low.includes('old delhi') || low.includes('nihari') || low.includes('parantha')) {
-        filterArea('Old Delhi');
-        return 'Switched to <strong>Old Delhi</strong> featuring <strong>Karim\'s — Jama Masjid</strong> and <strong>Pt. Gaya Prasad Paranthe Wale</strong>.';
-      }
-      if (low.includes('veg') || low.includes('healthy')) {
-        return 'Use the <strong>Pure Veg</strong> or <strong>Healthy</strong> buttons in the top bar to filter dishes instantly, or ask me for <em>Dosa</em> or <em>Biryani</em>.';
-      }
       if (low.includes('offer') || low.includes('promo') || low.includes('delivery') || low.includes('weather')) {
         return `Apply code <strong>ZWIGATO50</strong> at checkout for up to ₹100 off. Live New Delhi weather is currently <strong>${WeatherEngine.temp}°C (${WeatherEngine.label})</strong>.`;
       }
       quickSearch(q);
       return `I searched New Delhi restaurants for "<strong>${q}</strong>" and updated your feed!`;
     }
-
     function sendChatPrompt(promptText) {
       appendChatMsg(promptText, 'user');
       setTimeout(() => appendChatMsg(replyToChat(promptText), 'bot'), 220);
     }
-
     function sendChat() {
       const inp = document.getElementById('chatInput');
       if (!inp) return;
@@ -753,15 +681,8 @@
     }
 
     const WeatherEngine = {
-      mode: 'clear_night',
-      temp: 16,
-      wind: 8,
-      label: 'Clear Night',
-      icon: '🌙',
-      particles: [],
-      clouds: [],
-      flashAlpha: 0,
-      demoIndex: 0,
+      mode: 'clear_night', temp: 16, wind: 8, label: 'Clear Night', icon: '🌙',
+      particles: [], clouds: [], flashAlpha: 0, demoIndex: 0,
 
       async fetchDelhiLive() {
         try {
@@ -773,18 +694,10 @@
           this.wind = Math.round(cur.wind_speed_10m);
           const code = cur.weather_code;
           const isDay = cur.is_day === 1;
-
-          if ([95, 96, 99].includes(code)) {
-            this.mode = 'storm'; this.label = 'Thunderstorm'; this.icon = '⛈️';
-          } else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
-            this.mode = 'rain'; this.label = 'Monsoon Rain'; this.icon = '🌧️';
-          } else if ([45, 48, 2, 3].includes(code)) {
-            this.mode = 'haze'; this.label = isDay ? 'Misty / Cloudy' : 'Delhi Mist'; this.icon = '🌫️';
-          } else {
-            this.mode = isDay ? 'clear_day' : 'clear_night';
-            this.label = isDay ? 'Clear Sky' : 'Clear Night';
-            this.icon = isDay ? '☀️' : '🌙';
-          }
+          if ([95, 96, 99].includes(code)) { this.mode = 'storm'; this.label = 'Thunderstorm'; this.icon = '⛈️'; }
+          else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) { this.mode = 'rain'; this.label = 'Monsoon Rain'; this.icon = '🌧️'; }
+          else if ([45, 48, 2, 3].includes(code)) { this.mode = 'haze'; this.label = isDay ? 'Misty / Cloudy' : 'Delhi Mist'; this.icon = '🌫️'; }
+          else { this.mode = isDay ? 'clear_day' : 'clear_night'; this.label = isDay ? 'Clear Sky' : 'Clear Night'; this.icon = isDay ? '☀️' : '🌙'; }
         } catch (err) {
           const hr = new Date().getHours();
           const isDay = hr >= 6 && hr < 18;
@@ -801,93 +714,45 @@
         const scene = document.getElementById('weatherScene');
         const orb = document.getElementById('weatherOrb');
         const isDark = document.body.classList.contains('dark');
-
         if (pill) pill.textContent = `${this.icon} New Delhi ${this.temp}°C • ${this.label}`;
-
         const deliveryNote = (this.mode === 'rain' || this.mode === 'storm')
           ? 'Rain conditions active (+5 min ETA buffer) • Insulated waterproof delivery bags.'
           : (this.mode === 'haze')
           ? 'Misty Delhi conditions • Optimized routing across primary arterial roads.'
           : 'Clear skies across Delhi NCR • Apply code ZWIGATO50 for 50% OFF.';
-
         if (banner) banner.innerHTML = `<strong>Live Weather (${this.temp}°C, Wind ${this.wind} km/h):</strong> ${deliveryNote}`;
-
         if (!scene || !orb) return;
 
         if (this.mode === 'rain' || this.mode === 'storm') {
-          scene.style.background = isDark
-            ? 'linear-gradient(180deg, #090D16 0%, #1E293B 55%, #0F172A 100%)'
-            : 'linear-gradient(180deg, #475569 0%, #94A3B8 55%, #CBD5E1 100%)';
-          orb.style.background = 'radial-gradient(circle, rgba(148,163,184,0.25) 0%, transparent 70%)';
-          orb.style.boxShadow = 'none';
+          scene.style.background = isDark ? 'linear-gradient(180deg, #090D16 0%, #1E293B 55%, #0F172A 100%)' : 'linear-gradient(180deg, #475569 0%, #94A3B8 55%, #CBD5E1 100%)';
+          orb.style.background = 'radial-gradient(circle, rgba(148,163,184,0.25) 0%, transparent 70%)'; orb.style.boxShadow = 'none';
         } else if (this.mode === 'haze') {
-          scene.style.background = isDark
-            ? 'linear-gradient(180deg, #18181B 0%, #27272A 55%, #111318 100%)'
-            : 'linear-gradient(180deg, #9CA3AF 0%, #D1D5DB 55%, #E5E7EB 100%)';
-          orb.style.background = 'radial-gradient(circle, rgba(255,255,255,0.45) 0%, transparent 70%)';
-          orb.style.boxShadow = 'none';
+          scene.style.background = isDark ? 'linear-gradient(180deg, #18181B 0%, #27272A 55%, #111318 100%)' : 'linear-gradient(180deg, #9CA3AF 0%, #D1D5DB 55%, #E5E7EB 100%)';
+          orb.style.background = 'radial-gradient(circle, rgba(255,255,255,0.45) 0%, transparent 70%)'; orb.style.boxShadow = 'none';
         } else if (this.mode === 'clear_night') {
-          scene.style.background = isDark
-            ? 'linear-gradient(180deg, #030712 0%, #0F172A 55%, #1E1B4B 100%)'
-            : 'linear-gradient(180deg, #1E1B4B 0%, #312E81 48%, #E0E7FF 100%)';
-          orb.style.background = 'radial-gradient(circle at 35% 35%, #FEF9C3 0%, #FDE047 45%, rgba(253,224,71,0) 72%)';
-          orb.style.boxShadow = '0 0 90px 25px rgba(253, 224, 71, 0.28)';
+          scene.style.background = isDark ? 'linear-gradient(180deg, #030712 0%, #0F172A 55%, #1E1B4B 100%)' : 'linear-gradient(180deg, #1E1B4B 0%, #312E81 48%, #E0E7FF 100%)';
+          orb.style.background = 'radial-gradient(circle at 35% 35%, #FEF9C3 0%, #FDE047 45%, rgba(253,224,71,0) 72%)'; orb.style.boxShadow = '0 0 90px 25px rgba(253, 224, 71, 0.28)';
         } else {
-          scene.style.background = isDark
-            ? 'linear-gradient(180deg, #1E1B4B 0%, #7C2D12 55%, #0F172A 100%)'
-            : 'linear-gradient(180deg, #38BDF8 0%, #BAE6FD 52%, #FEF3C7 100%)';
-          orb.style.background = 'radial-gradient(circle, #FEF08A 0%, #F59E0B 50%, rgba(245,158,11,0) 74%)';
-          orb.style.boxShadow = '0 0 120px 40px rgba(251, 191, 36, 0.50)';
+          scene.style.background = isDark ? 'linear-gradient(180deg, #1E1B4B 0%, #7C2D12 55%, #0F172A 100%)' : 'linear-gradient(180deg, #38BDF8 0%, #BAE6FD 52%, #FEF3C7 100%)';
+          orb.style.background = 'radial-gradient(circle, #FEF08A 0%, #F59E0B 50%, rgba(245,158,11,0) 74%)'; orb.style.boxShadow = '0 0 120px 40px rgba(251, 191, 36, 0.50)';
         }
-
         this.initParticles();
       },
 
       initParticles() {
-        const w = window.innerWidth || 1280;
-        const h = window.innerHeight || 720;
-        this.particles = [];
-        this.clouds = [];
-
+        const w = window.innerWidth || 1280, h = window.innerHeight || 720;
+        this.particles = []; this.clouds = [];
         const cloudCount = (this.mode === 'rain' || this.mode === 'storm' || this.mode === 'haze') ? 14 : 7;
         for (let i = 0; i < cloudCount; i++) {
-          this.clouds.push({
-            x: Math.random() * w,
-            y: Math.random() * (h * 0.65),
-            r: 130 + Math.random() * 170,
-            vx: (0.25 + Math.random() * 0.45) * (this.wind / 10 + 0.5)
-          });
+          this.clouds.push({ x: Math.random() * w, y: Math.random() * (h * 0.65), r: 130 + Math.random() * 170, vx: (0.25 + Math.random() * 0.45) * (this.wind / 10 + 0.5) });
         }
-
         if (this.mode === 'rain' || this.mode === 'storm') {
           const count = this.mode === 'storm' ? 210 : 140;
-          for (let i = 0; i < count; i++) {
-            this.particles.push({
-              x: Math.random() * (w + 120),
-              y: Math.random() * h,
-              len: 18 + Math.random() * 18,
-              speed: 11 + Math.random() * 8
-            });
-          }
+          for (let i = 0; i < count; i++) this.particles.push({ x: Math.random() * (w + 120), y: Math.random() * h, len: 18 + Math.random() * 18, speed: 11 + Math.random() * 8 });
         } else if (this.mode === 'clear_night') {
-          for (let i = 0; i < 110; i++) {
-            this.particles.push({
-              x: Math.random() * w,
-              y: Math.random() * (h * 0.78),
-              r: 1.1 + Math.random() * 2.1,
-              phase: Math.random() * Math.PI * 2
-            });
-          }
+          for (let i = 0; i < 110; i++) this.particles.push({ x: Math.random() * w, y: Math.random() * (h * 0.78), r: 1.1 + Math.random() * 2.1, phase: Math.random() * Math.PI * 2 });
         } else if (this.mode === 'clear_day') {
-          for (let i = 0; i < 45; i++) {
-            this.particles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              r: 2 + Math.random() * 3.5,
-              phase: Math.random() * Math.PI * 2,
-              vy: -0.2 - Math.random() * 0.35
-            });
-          }
+          for (let i = 0; i < 45; i++) this.particles.push({ x: Math.random() * w, y: Math.random() * h, r: 2 + Math.random() * 3.5, phase: Math.random() * Math.PI * 2, vy: -0.2 - Math.random() * 0.35 });
         }
       },
 
@@ -895,82 +760,44 @@
         const canvas = document.getElementById('weatherCanvas');
         if (!canvas || !canvas.getContext) return;
         const ctx = canvas.getContext('2d');
-        const resize = () => {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-          this.initParticles();
-        };
-        window.addEventListener('resize', resize);
-        resize();
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; this.initParticles(); };
+        window.addEventListener('resize', resize); resize();
 
         const tick = () => {
-          const w = canvas.width;
-          const h = canvas.height;
+          const w = canvas.width, h = canvas.height;
           ctx.clearRect(0, 0, w, h);
-
           for (const c of this.clouds) {
             const grad = ctx.createRadialGradient(c.x, c.y, 15, c.x, c.y, c.r);
-            if (this.mode === 'rain' || this.mode === 'storm') {
-              grad.addColorStop(0, 'rgba(30, 41, 59, 0.34)');
-              grad.addColorStop(1, 'rgba(30, 41, 59, 0)');
-            } else if (this.mode === 'haze') {
-              grad.addColorStop(0, 'rgba(226, 232, 240, 0.36)');
-              grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
-            } else {
-              grad.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-              grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-            }
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-            ctx.fill();
-            c.x += c.vx;
-            if (c.x - c.r > w) c.x = -c.r;
+            if (this.mode === 'rain' || this.mode === 'storm') { grad.addColorStop(0, 'rgba(30, 41, 59, 0.34)'); grad.addColorStop(1, 'rgba(30, 41, 59, 0)'); }
+            else if (this.mode === 'haze') { grad.addColorStop(0, 'rgba(226, 232, 240, 0.36)'); grad.addColorStop(1, 'rgba(226, 232, 240, 0)'); }
+            else { grad.addColorStop(0, 'rgba(255, 255, 255, 0.18)'); grad.addColorStop(1, 'rgba(255, 255, 255, 0)'); }
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+            c.x += c.vx; if (c.x - c.r > w) c.x = -c.r;
           }
-
           if (this.mode === 'rain' || this.mode === 'storm') {
-            ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)'; ctx.lineWidth = 1.6; ctx.beginPath();
             for (const p of this.particles) {
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p.x - 3.5, p.y + p.len);
-              p.x -= 2.2;
-              p.y += p.speed;
+              ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 3.5, p.y + p.len);
+              p.x -= 2.2; p.y += p.speed;
               if (p.y > h) { p.y = -24; p.x = Math.random() * (w + 120); }
             }
             ctx.stroke();
-
             if (this.mode === 'storm') {
               if (Math.random() < 0.008) this.flashAlpha = 0.38;
-              if (this.flashAlpha > 0) {
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`;
-                ctx.fillRect(0, 0, w, h);
-                this.flashAlpha -= 0.03;
-              }
+              if (this.flashAlpha > 0) { ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`; ctx.fillRect(0, 0, w, h); this.flashAlpha -= 0.03; }
             }
           } else if (this.mode === 'clear_night') {
             for (const p of this.particles) {
-              p.phase += 0.035;
-              const alpha = 0.35 + 0.55 * Math.sin(p.phase);
-              ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fill();
+              p.phase += 0.035; const alpha = 0.35 + 0.55 * Math.sin(p.phase);
+              ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
             }
           } else if (this.mode === 'clear_day') {
             for (const p of this.particles) {
-              p.phase += 0.025;
-              const alpha = 0.25 + 0.35 * Math.sin(p.phase);
-              ctx.fillStyle = `rgba(255, 251, 235, ${alpha})`;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fill();
-              p.y += p.vy;
-              if (p.y < -10) p.y = h + 10;
+              p.phase += 0.025; const alpha = 0.25 + 0.35 * Math.sin(p.phase);
+              ctx.fillStyle = `rgba(255, 251, 235, ${alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+              p.y += p.vy; if (p.y < -10) p.y = h + 10;
             }
           }
-
           requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -994,80 +821,172 @@
 
     const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23E50914' font-family='sans-serif' font-size='28' font-weight='bold'%3EZwigato New Delhi%3C/text%3E%3C/svg%3E";
 
+    // Increased Pure Veg restaurant count across New Delhi + full menu support
     const RESTAURANTS = [
-      { id: 9, name: "Burger King", cuisine: "Flame-Grilled Burgers, Whoppers, Fries", area: "Connaught Place", location: "E-Block, Connaught Place", node: 1, rating: 4.7, eta: 20, offer: "2 Crispy Veg Burgers ₹99",
-        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
-      { id: 10, name: "Pizza Hut", cuisine: "Pan Pizzas, Stuffed Crust, Garlic Bread", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.6, eta: 24, offer: "Flat 50% OFF Pan Pizzas",
-        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" },
-      { id: 11, name: "Domino's Pizza", cuisine: "Cheese Burst Pizza, Tacos, Garlic Breadsticks", area: "Khan Market", location: "Khan Market / Pandara Road", node: 2, rating: 4.7, eta: 21, offer: "₹120 OFF on ₹399+",
-        img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" },
-      { id: 12, name: "McDonald's", cuisine: "Burgers, McSpicy, Fries, McFlurry", area: "Connaught Place", location: "Regal Building, Connaught Place", node: 1, rating: 4.8, eta: 18, offer: "Free McAloo Tikki",
-        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
-      { id: 13, name: "KFC", cuisine: "Fried Chicken, Zinger Burgers, Popcorn Chicken", area: "Saket", location: "DLF Avenue, Saket", node: 4, rating: 4.6, eta: 23, offer: "Wednesday Bucket Offer",
-        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
-      { id: 1, name: "Karim's — Jama Masjid", cuisine: "Mughlai, Kebabs, Nihari, Biryani", area: "Old Delhi", location: "Gali Kababian, Jama Masjid", node: 0, rating: 4.9, eta: 28, offer: "Heritage Special",
-        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" },
-      { id: 2, name: "Moti Mahal Delux", cuisine: "North Indian, Butter Chicken, Tandoori", area: "Connaught Place", location: "Daryaganj / CP Outer Circle", node: 1, rating: 4.8, eta: 24, offer: "50% OFF up to ₹100",
-        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" },
-      { id: 3, name: "Saravana Bhavan", cuisine: "South Indian, Dosa, Idli, Filter Coffee", area: "Connaught Place", location: "Janpath, Connaught Place", node: 1, rating: 4.8, eta: 20, offer: "Pure Veg Classic",
+      { id: 14, name: "Haldiram's", cuisine: "Pure Veg Chole Bhature, Thali, Chaat, Snacks", area: "Connaught Place", location: "L-Block, Connaught Place", node: 1, rating: 4.8, eta: 19, offer: "Pure Veg Feast ₹149", pureVeg: true,
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" },
+      { id: 15, name: "Bikanervala", cuisine: "Pure Veg Raj Kachori, Paneer, Sweets, Thali", area: "Connaught Place", location: "Connaught Circus, CP", node: 1, rating: 4.7, eta: 21, offer: "Free Gulab Jamun on ₹299+", pureVeg: true,
+        img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Saravana Bhavan", cuisine: "Pure Veg South Indian, Dosa, Idli, Filter Coffee", area: "Connaught Place", location: "Janpath, Connaught Place", node: 1, rating: 4.8, eta: 20, offer: "Pure Veg Classic", pureVeg: true,
         img: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80" },
-      { id: 4, name: "The Big Chill Cafe", cuisine: "Italian, Pasta, Wood-Fired Pizza, Desserts", area: "Khan Market", location: "Khan Market, Central Delhi", node: 2, rating: 4.9, eta: 26, offer: "Top Rated Delhi",
-        img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" },
-      { id: 5, name: "Biryani Blues", cuisine: "Hyderabadi Dum Biryani, Kebabs", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.7, eta: 25, offer: "Flat ₹125 OFF",
-        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
-      { id: 6, name: "Pt. Gaya Prasad Paranthe Wale", cuisine: "Old Delhi Street Food, Parantha", area: "Old Delhi", location: "Paranthe Wali Gali, Chandni Chowk", node: 0, rating: 4.7, eta: 22, offer: "Meals ₹119",
+      { id: 6, name: "Pt. Gaya Prasad Paranthe Wale", cuisine: "Pure Veg Old Delhi Paranthas, Rabri, Lassi", area: "Old Delhi", location: "Paranthe Wali Gali, Chandni Chowk", node: 0, rating: 4.7, eta: 22, offer: "Meals ₹119", pureVeg: true,
         img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=80" },
-      { id: 7, name: "FabCafe by the Lake", cuisine: "Healthy, Millet, Quinoa, Dosa", area: "Saket", location: "Sunder Nursery / South Delhi", node: 4, rating: 4.9, eta: 23, offer: "Guilt-Free Menu",
+      { id: 7, name: "FabCafe by the Lake", cuisine: "Pure Veg Healthy, Millet, Quinoa, Dosa", area: "Saket", location: "Sunder Nursery / South Delhi", node: 4, rating: 4.9, eta: 23, offer: "Guilt-Free Menu", pureVeg: true,
         img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" },
-      { id: 8, name: "Gulati Restaurant", cuisine: "Awadhi, Butter Chicken, Biryani, Paneer", area: "Khan Market", location: "Pandara Road, India Gate", node: 2, rating: 4.9, eta: 27, offer: "Free Gulab Jamun",
+      { id: 16, name: "Nathu's Sweets", cuisine: "Pure Veg North Indian, Paneer Tikka, Chaat, Mithai", area: "Khan Market", location: "Near Khan Market / Bengali Market", node: 2, rating: 4.8, eta: 22, offer: "20% OFF Veg Combos", pureVeg: true,
+        img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80" },
+      { id: 17, name: "Sagar Ratna", cuisine: "Pure Veg Dosa, Uttapam, Vada, South Indian", area: "Saket", location: "Saket District Centre", node: 4, rating: 4.7, eta: 21, offer: "Family Dosa Combo", pureVeg: true,
+        img: "https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=800&q=80" },
+      { id: 9, name: "Burger King", cuisine: "Flame-Grilled Burgers, Whoppers, Fries", area: "Connaught Place", location: "E-Block, Connaught Place", node: 1, rating: 4.7, eta: 20, offer: "2 Crispy Veg Burgers ₹99", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
+      { id: 10, name: "Pizza Hut", cuisine: "Pan Pizzas, Stuffed Crust, Garlic Bread", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.6, eta: 24, offer: "Flat 50% OFF Pan Pizzas", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" },
+      { id: 11, name: "Domino's Pizza", cuisine: "Cheese Burst Pizza, Tacos, Garlic Breadsticks", area: "Khan Market", location: "Khan Market / Pandara Road", node: 2, rating: 4.7, eta: 21, offer: "₹120 OFF on ₹399+", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" },
+      { id: 12, name: "McDonald's", cuisine: "Burgers, McSpicy, Fries, McFlurry", area: "Connaught Place", location: "Regal Building, Connaught Place", node: 1, rating: 4.8, eta: 18, offer: "Free McAloo Tikki", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
+      { id: 13, name: "KFC", cuisine: "Fried Chicken, Zinger Burgers, Popcorn Chicken", area: "Saket", location: "DLF Avenue, Saket", node: 4, rating: 4.6, eta: 23, offer: "Wednesday Bucket Offer", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
+      { id: 1, name: "Karim's — Jama Masjid", cuisine: "Mughlai, Kebabs, Nihari, Biryani", area: "Old Delhi", location: "Gali Kababian, Jama Masjid", node: 0, rating: 4.9, eta: 28, offer: "Heritage Special", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Moti Mahal Delux", cuisine: "North Indian, Butter Chicken, Tandoori, Paneer", area: "Connaught Place", location: "Daryaganj / CP Outer Circle", node: 1, rating: 4.8, eta: 24, offer: "50% OFF up to ₹100", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "The Big Chill Cafe", cuisine: "Italian, Pasta, Wood-Fired Pizza, Desserts", area: "Khan Market", location: "Khan Market, Central Delhi", node: 2, rating: 4.9, eta: 26, offer: "Top Rated Delhi", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Biryani Blues", cuisine: "Hyderabadi Dum Biryani, Kebabs", area: "Saket", location: "Select Citywalk, Saket", node: 4, rating: 4.7, eta: 25, offer: "Flat ₹125 OFF", pureVeg: false,
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Gulati Restaurant", cuisine: "Awadhi, Butter Chicken, Biryani, Paneer", area: "Khan Market", location: "Pandara Road, India Gate", node: 2, rating: 4.9, eta: 27, offer: "Free Gulab Jamun", pureVeg: false,
         img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" }
     ];
 
+    // Expanded menu items across all restaurants (5-6 items each)
     const DISHES = [
+      // Haldiram's (14) - 5 items
+      { id: 1401, restId: 14, name: "Delhi Chole Bhature (2 Jumbo Bhatures)", cat: "Veg Chole Bhature", price: 169, veg: true, healthy: false, cal: 590 },
+      { id: 1402, restId: 14, name: "Raj Kachori Chaat", cat: "Veg Chaat", price: 139, veg: true, healthy: false, cal: 410 },
+      { id: 1403, restId: 14, name: "Special Veg Maharaja Thali", cat: "Veg Thali Paneer Dal", price: 279, veg: true, healthy: false, cal: 680 },
+      { id: 1404, restId: 14, name: "Paneer Tikka Roll", cat: "Veg Paneer Roll", price: 159, veg: true, healthy: false, cal: 440 },
+      { id: 1405, restId: 14, name: "Moong Dal Halwa & Badam Milk", cat: "Veg Dessert Sweet", price: 129, veg: true, healthy: false, cal: 380 },
+
+      // Bikanervala (15) - 5 items
+      { id: 1501, restId: 15, name: "Amritsari Chole Kulche", cat: "Veg Chole Kulche", price: 159, veg: true, healthy: false, cal: 510 },
+      { id: 1502, restId: 15, name: "Shahi Paneer & Butter Naan Combo", cat: "Veg Paneer Combo", price: 249, veg: true, healthy: false, cal: 620 },
+      { id: 1503, restId: 15, name: "Dahi Bhalla Papdi Chaat", cat: "Veg Chaat", price: 129, veg: true, healthy: true, cal: 295 },
+      { id: 1504, restId: 15, name: "Pav Bhaji with Extra Butter", cat: "Veg Pav Bhaji", price: 169, veg: true, healthy: false, cal: 530 },
+      { id: 1505, restId: 15, name: "Kesari Jalebi & Rabri (250g)", cat: "Veg Sweet Dessert", price: 179, veg: true, healthy: false, cal: 460 },
+
+      // Saravana Bhavan (3) - 5 items
+      { id: 301, restId: 3, name: "Ghee Roast Masala Dosa & Sambar", cat: "South Indian Dosa", price: 189, veg: true, healthy: true, cal: 340 },
+      { id: 302, restId: 3, name: "Mini Idli Vada Combo + Filter Coffee", cat: "South Indian Healthy Idli", price: 169, veg: true, healthy: true, cal: 290 },
+      { id: 303, restId: 3, name: "Rava Onion Masala Dosa", cat: "South Indian Dosa", price: 199, veg: true, healthy: true, cal: 360 },
+      { id: 304, restId: 3, name: "Curd Rice with Pomegranate & Tadka", cat: "South Indian Healthy Rice", price: 159, veg: true, healthy: true, cal: 280 },
+      { id: 305, restId: 3, name: "Medu Vada Platter (3 Pcs)", cat: "South Indian Vada", price: 139, veg: true, healthy: false, cal: 370 },
+
+      // Pt. Gaya Prasad Paranthe Wale (6) - 5 items
+      { id: 601, restId: 6, name: "Rabri & Paneer Stuffed Parantha Thali", cat: "Parantha Paneer Street Food", price: 149, veg: true, healthy: false, cal: 470 },
+      { id: 602, restId: 6, name: "Mix Veg & Gobhi Parantha", cat: "Veg Parantha", price: 119, veg: true, healthy: false, cal: 420 },
+      { id: 603, restId: 6, name: "Kaju Badam Stuffed Parantha", cat: "Veg Parantha Sweet", price: 159, veg: true, healthy: false, cal: 490 },
+      { id: 604, restId: 6, name: "Dhaba Aloo Parantha with Boondi Raita", cat: "Veg Parantha", price: 129, veg: true, healthy: false, cal: 430 },
+      { id: 605, restId: 6, name: "Kulhad Sweet Lassi", cat: "Veg Drink Lassi", price: 89, veg: true, healthy: false, cal: 260 },
+
+      // FabCafe by the Lake (7) - 5 items
+      { id: 701, restId: 7, name: "Quinoa Avocado & Roasted Beet Salad", cat: "Healthy Salad", price: 279, veg: true, healthy: true, cal: 250 },
+      { id: 702, restId: 7, name: "Six-Grain Millet Masala Dosa", cat: "Healthy Dosa Millet", price: 229, veg: true, healthy: true, cal: 310 },
+      { id: 703, restId: 7, name: "Ragi Idli & Lentil Soup Bowl", cat: "Healthy Idli Soup", price: 209, veg: true, healthy: true, cal: 240 },
+      { id: 704, restId: 7, name: "Chargrilled Paneer & Hummus Bowl", cat: "Healthy Paneer Bowl", price: 299, veg: true, healthy: true, cal: 350 },
+      { id: 705, restId: 7, name: "Cold-Pressed Green Detox Juice", cat: "Healthy Juice", price: 169, veg: true, healthy: true, cal: 120 },
+
+      // Nathu's Sweets (16) - 5 items
+      { id: 1601, restId: 16, name: "Paneer Lababdar & Garlic Naan", cat: "Veg Paneer North Indian", price: 269, veg: true, healthy: false, cal: 590 },
+      { id: 1602, restId: 16, name: "Aloo Tikki Chole Chaat", cat: "Veg Chaat", price: 139, veg: true, healthy: false, cal: 420 },
+      { id: 1603, restId: 16, name: "Malai Kofta & Jeera Rice", cat: "Veg Kofta Rice", price: 259, veg: true, healthy: false, cal: 610 },
+      { id: 1604, restId: 16, name: "Dhokla & Khandvi Sampler", cat: "Veg Snacks Healthy", price: 149, veg: true, healthy: true, cal: 270 },
+      { id: 1605, restId: 16, name: "Chena Murki & Rasmalai (2 Pcs)", cat: "Veg Sweet Dessert", price: 159, veg: true, healthy: false, cal: 340 },
+
+      // Sagar Ratna (17) - 5 items
+      { id: 1701, restId: 17, name: "Mysore Masala Dosa", cat: "South Indian Dosa", price: 199, veg: true, healthy: true, cal: 360 },
+      { id: 1702, restId: 17, name: "Rava Kesari & Steamed Idli", cat: "South Indian Idli", price: 159, veg: true, healthy: true, cal: 285 },
+      { id: 1703, restId: 17, name: "Podi Onion Uttapam", cat: "South Indian Uttapam", price: 189, veg: true, healthy: true, cal: 330 },
+      { id: 1704, restId: 17, name: "Sambar Rice & Crispy Papad", cat: "South Indian Rice", price: 169, veg: true, healthy: true, cal: 315 },
+      { id: 1705, restId: 17, name: "South Indian Filter Coffee", cat: "Veg Coffee", price: 79, veg: true, healthy: true, cal: 110 },
+
+      // Burger King (9) - 5 items
       { id: 901, restId: 9, name: "Veg Whopper Burger", cat: "Veg Burger Whopper", price: 179, veg: true, healthy: false, cal: 520 },
       { id: 902, restId: 9, name: "Chicken Whopper & Peri Peri Fries", cat: "Chicken Burger Whopper", price: 219, veg: false, healthy: false, cal: 640 },
       { id: 903, restId: 9, name: "Paneer Royale Burger", cat: "Paneer Burger", price: 199, veg: true, healthy: false, cal: 560 },
-      { id: 1001, restId: 10, name: "Tandoori Paneer Stuffed Crust Pizza", cat: "Veg Pan Pizza", price: 349, veg: true, healthy: false, cal: 690 },
+      { id: 904, restId: 9, name: "Crispy Veg Burger + King Fries", cat: "Veg Burger Fries", price: 129, veg: true, healthy: false, cal: 430 },
+      { id: 905, restId: 9, name: "Chocolate Thick Shake", cat: "Veg Shake Dessert", price: 139, veg: true, healthy: false, cal: 390 },
+
+      // Pizza Hut (10) - 5 items
+      { id: 1001, restId: 10, name: "Tandoori Paneer Stuffed Crust Pizza", cat: "Veg Pan Pizza Paneer", price: 349, veg: true, healthy: false, cal: 690 },
       { id: 1002, restId: 10, name: "Chicken Tikka Supreme Pan Pizza", cat: "Chicken Pan Pizza", price: 399, veg: false, healthy: false, cal: 740 },
       { id: 1003, restId: 10, name: "Veggie Feast & Cheesy Garlic Bread", cat: "Veg Pizza Garlic Bread", price: 299, veg: true, healthy: false, cal: 610 },
+      { id: 1004, restId: 10, name: "Margherita Classic Pan Pizza", cat: "Veg Pizza", price: 229, veg: true, healthy: false, cal: 540 },
+      { id: 1005, restId: 10, name: "Choco Lava Cake", cat: "Veg Dessert", price: 109, veg: true, healthy: false, cal: 330 },
+
+      // Domino's Pizza (11) - 5 items
       { id: 1101, restId: 11, name: "Farmhouse Cheese Burst Pizza", cat: "Veg Cheese Burst Pizza", price: 329, veg: true, healthy: false, cal: 680 },
       { id: 1102, restId: 11, name: "Peppy Paneer Pizza + Stuffed Garlic Bread", cat: "Paneer Pizza", price: 359, veg: true, healthy: false, cal: 710 },
       { id: 1103, restId: 11, name: "Chicken Dominator Pizza", cat: "Chicken Pizza", price: 419, veg: false, healthy: false, cal: 780 },
+      { id: 1104, restId: 11, name: "Veg Parcel & Zingy Parcel Duo", cat: "Veg Parcel Snacks", price: 149, veg: true, healthy: false, cal: 410 },
+      { id: 1105, restId: 11, name: "Taco Mexicana Veg", cat: "Veg Taco", price: 139, veg: true, healthy: false, cal: 360 },
+
+      // McDonald's (12) - 5 items
       { id: 1201, restId: 12, name: "McAloo Tikki Burger & Medium Fries", cat: "Veg Burger", price: 149, veg: true, healthy: false, cal: 490 },
       { id: 1202, restId: 12, name: "McSpicy Paneer Burger", cat: "Paneer Burger", price: 199, veg: true, healthy: false, cal: 550 },
       { id: 1203, restId: 12, name: "Chicken Maharaja Mac Burger", cat: "Chicken Burger", price: 249, veg: false, healthy: false, cal: 670 },
+      { id: 1204, restId: 12, name: "Veg Pizza McPuff", cat: "Veg McPuff Snacks", price: 69, veg: true, healthy: false, cal: 270 },
+      { id: 1205, restId: 12, name: "Oreo McFlurry", cat: "Veg Dessert Ice Cream", price: 119, veg: true, healthy: false, cal: 310 },
+
+      // KFC (13) - 5 items
       { id: 1301, restId: 13, name: "Classic Chicken Zinger Burger", cat: "Chicken Zinger Burger", price: 209, veg: false, healthy: false, cal: 610 },
       { id: 1302, restId: 13, name: "Veg Zinger Burger + Fries", cat: "Veg Zinger Burger", price: 189, veg: true, healthy: false, cal: 530 },
       { id: 1303, restId: 13, name: "Hot & Crispy Chicken Bucket (4 Pcs)", cat: "Fried Chicken", price: 449, veg: false, healthy: false, cal: 890 },
+      { id: 1304, restId: 13, name: "Paneer Zinger Burger", cat: "Veg Paneer Burger", price: 199, veg: true, healthy: false, cal: 540 },
+      { id: 1305, restId: 13, name: "Medium Fries & Pepsi", cat: "Veg Fries Drink", price: 149, veg: true, healthy: false, cal: 380 },
+
+      // Karim's (1) - 5 items
       { id: 101, restId: 1, name: "Mutton Burra Kebab & Khamiri Roti", cat: "Mughlai Kebab", price: 349, veg: false, healthy: false, cal: 580 },
       { id: 102, restId: 1, name: "Old Delhi Mutton Nihari", cat: "Mughlai Nihari", price: 329, veg: false, healthy: false, cal: 610 },
       { id: 103, restId: 1, name: "Shahi Mughlai Mutton Biryani", cat: "Mughlai Biryani", price: 359, veg: false, healthy: false, cal: 630 },
+      { id: 104, restId: 1, name: "Paneer Tikka Mughlai Roll", cat: "Veg Paneer Roll", price: 219, veg: true, healthy: false, cal: 460 },
+      { id: 105, restId: 1, name: "Shahi Tukda", cat: "Veg Dessert", price: 139, veg: true, healthy: false, cal: 410 },
+
+      // Moti Mahal Delux (2) - 5 items
       { id: 201, restId: 2, name: "Original Daryaganj Butter Chicken", cat: "North Indian Butter Chicken", price: 369, veg: false, healthy: false, cal: 640 },
       { id: 202, restId: 2, name: "Dal Makhani & Butter Naan", cat: "North Indian Dal", price: 279, veg: true, healthy: false, cal: 520 },
-      { id: 301, restId: 3, name: "Ghee Roast Masala Dosa & Sambar", cat: "South Indian Dosa", price: 189, veg: true, healthy: true, cal: 340 },
-      { id: 302, restId: 3, name: "Mini Idli Vada Combo + Filter Coffee", cat: "South Indian Healthy", price: 169, veg: true, healthy: true, cal: 290 },
+      { id: 203, restId: 2, name: "Paneer Butter Masala & Lachha Paratha", cat: "Veg Paneer North Indian", price: 299, veg: true, healthy: false, cal: 580 },
+      { id: 204, restId: 2, name: "Tandoori Malai Chaap", cat: "Veg Chaap", price: 249, veg: true, healthy: false, cal: 470 },
+      { id: 205, restId: 2, name: "Jeera Rice & Dal Tadka", cat: "Veg Dal Rice", price: 219, veg: true, healthy: true, cal: 390 },
+
+      // The Big Chill Cafe (4) - 5 items
       { id: 401, restId: 4, name: "Penne Vodka Arrabbiata Pasta", cat: "Italian Pasta", price: 389, veg: true, healthy: false, cal: 540 },
       { id: 402, restId: 4, name: "Four Cheese Wood-Fired Pizza", cat: "Italian Pizza", price: 419, veg: true, healthy: false, cal: 620 },
+      { id: 403, restId: 4, name: "Spaghetti Aglio e Olio", cat: "Italian Pasta", price: 369, veg: true, healthy: false, cal: 490 },
+      { id: 404, restId: 4, name: "Mushroom & Spinach Cannelloni", cat: "Veg Italian Pasta", price: 399, veg: true, healthy: false, cal: 550 },
+      { id: 405, restId: 4, name: "Mississippi Mud Pie", cat: "Veg Dessert", price: 249, veg: true, healthy: false, cal: 480 },
+
+      // Biryani Blues (5) - 5 items
       { id: 501, restId: 5, name: "Subz Nizami Dum Biryani Handi", cat: "Veg Biryani", price: 259, veg: true, healthy: false, cal: 490 },
       { id: 502, restId: 5, name: "Hyderabadi Chicken Dum Biryani", cat: "Chicken Biryani", price: 299, veg: false, healthy: false, cal: 590 },
-      { id: 601, restId: 6, name: "Rabri & Paneer Stuffed Parantha Thali", cat: "Parantha Paratha Street Food", price: 149, veg: true, healthy: false, cal: 470 },
-      { id: 701, restId: 7, name: "Quinoa Avocado & Roasted Beet Salad", cat: "Healthy Salad", price: 279, veg: true, healthy: true, cal: 250 },
-      { id: 702, restId: 7, name: "Six-Grain Millet Masala Dosa", cat: "Healthy Dosa", price: 229, veg: true, healthy: true, cal: 310 },
+      { id: 503, restId: 5, name: "Paneer Tikka Dum Biryani", cat: "Veg Paneer Biryani", price: 279, veg: true, healthy: false, cal: 520 },
+      { id: 504, restId: 5, name: "Burani Raita & Mirchi Ka Salan", cat: "Veg Raita Side", price: 119, veg: true, healthy: true, cal: 190 },
+      { id: 505, restId: 5, name: "Double Ka Meetha", cat: "Veg Dessert", price: 139, veg: true, healthy: false, cal: 370 },
+
+      // Gulati Restaurant (8) - 5 items
       { id: 801, restId: 8, name: "Gulati Special Butter Chicken", cat: "North Indian Butter Chicken", price: 379, veg: false, healthy: false, cal: 650 },
-      { id: 802, restId: 8, name: "Awadhi Zafrani Dum Biryani", cat: "Awadhi Biryani", price: 339, veg: true, healthy: false, cal: 520 }
+      { id: 802, restId: 8, name: "Awadhi Zafrani Dum Biryani", cat: "Awadhi Veg Biryani", price: 339, veg: true, healthy: false, cal: 520 },
+      { id: 803, restId: 8, name: "Kadhai Paneer & Butter Roti", cat: "Veg Paneer", price: 319, veg: true, healthy: false, cal: 550 },
+      { id: 804, restId: 8, name: "Palak Paneer & Missi Roti", cat: "Veg Paneer Healthy", price: 299, veg: true, healthy: true, cal: 380 },
+      { id: 805, restId: 8, name: "Gulab Jamun (2 Pcs)", cat: "Veg Dessert", price: 119, veg: true, healthy: false, cal: 310 }
     ];
 
     class SmartSearchTrie {
-      constructor() {
-        this.root = { children: {}, dishIds: new Set() };
-        this.vocabulary = new Set();
-      }
-
+      constructor() { this.root = { children: {}, dishIds: new Set() }; this.vocabulary = new Set(); }
       insertToken(word, dishId) {
         const clean = word.toLowerCase().replace(/[^a-z0-9]/g, '');
         if (!clean) return;
         this.vocabulary.add(clean);
-
         for (let start = 0; start < clean.length; start++) {
           let curr = this.root;
           for (let i = start; i < clean.length; i++) {
@@ -1078,22 +997,14 @@
           }
         }
       }
-
-      indexPhrase(phrase, dishId) {
-        phrase.split(/\s+/).forEach(tok => this.insertToken(tok, dishId));
-      }
-
+      indexPhrase(phrase, dishId) { phrase.split(/\s+/).forEach(tok => this.insertToken(tok, dishId)); }
       lookupPrefix(token) {
         const clean = token.toLowerCase().replace(/[^a-z0-9]/g, '');
         if (!clean) return new Set();
         let curr = this.root;
-        for (const ch of clean) {
-          if (!curr.children[ch]) return new Set();
-          curr = curr.children[ch];
-        }
+        for (const ch of clean) { if (!curr.children[ch]) return new Set(); curr = curr.children[ch]; }
         return new Set(curr.dishIds);
       }
-
       editDistance(a, b) {
         if (Math.abs(a.length - b.length) > 2) return 99;
         const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
@@ -1106,7 +1017,6 @@
         }
         return dp[a.length][b.length];
       }
-
       fuzzyMatches(token) {
         const clean = token.toLowerCase().replace(/[^a-z0-9]/g, '');
         const ids = new Set();
@@ -1124,7 +1034,7 @@
     const DsaBridge = {
       trie: new SmartSearchTrie(),
       cartHead: null,
-      stack: ["Burger", "Pizza", "Biryani"],
+      stack: ["Chole Bhature", "Burger", "Pizza"],
       queue: [],
       riders: [
         { name: "Vikram Rathore", vehicle: "Hero Splendor+", plate: "DL-08-SA-4192", dist: 0.8 },
@@ -1132,12 +1042,8 @@
         { name: "Arjun Chauhan", vehicle: "TVS Raider 125", plate: "DL-04-ER-3309", dist: 2.1 }
       ],
       graphNodes: [
-        "Chandni Chowk / Jama Masjid",
-        "Connaught Place (CP)",
-        "Khan Market",
-        "Karol Bagh",
-        "Hauz Khas / Saket",
-        "Rohini Sector 11 (Destination)"
+        "Chandni Chowk / Jama Masjid", "Connaught Place (CP)", "Khan Market",
+        "Karol Bagh", "Hauz Khas / Saket", "Rohini Sector 11 (Destination)"
       ],
       graphEdges: [[0,1,4],[0,3,5],[1,2,3],[1,3,4],[2,4,7],[3,5,11],[1,5,14],[4,5,18]],
       orderSeq: 2080,
@@ -1148,88 +1054,52 @@
           this.trie.indexPhrase(`${d.name} ${d.cat} ${rest ? rest.name + ' ' + rest.cuisine + ' ' + rest.area : ''}`, d.id);
         });
       },
-
-      login(email, pass) {
-        return pass === "Ishaan123" && email.includes("@gmail.com");
-      },
-
+      login(email, pass) { return pass === "Ishaan123" && email.includes("@gmail.com"); },
       pushStack(term) {
         const q = term.trim();
         if (!q) return;
         this.stack = [q, ...this.stack.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
       },
-
       searchSmart(query) {
         const q = query.trim();
-        if (!q) {
-          return {
-            matchedDishIds: new Set(DISHES.map(d => d.id)),
-            usedFuzzy: false,
-            scoredDishes: []
-          };
-        }
-
+        if (!q) return { matchedDishIds: new Set(DISHES.map(d => d.id)), usedFuzzy: false, scoredDishes: [] };
         const tokens = q.split(/\s+/).filter(Boolean);
-        let usedFuzzy = false;
-        let combinedSet = null;
-
+        let usedFuzzy = false, combinedSet = null;
         for (const tok of tokens) {
           let ids = this.trie.lookupPrefix(tok);
-          if (ids.size === 0) {
-            ids = this.trie.fuzzyMatches(tok);
-            if (ids.size > 0) usedFuzzy = true;
-          }
-          if (combinedSet === null) {
-            combinedSet = ids;
-          } else {
+          if (ids.size === 0) { ids = this.trie.fuzzyMatches(tok); if (ids.size > 0) usedFuzzy = true; }
+          if (combinedSet === null) combinedSet = ids;
+          else {
             const nextSet = new Set();
             combinedSet.forEach(id => { if (ids.has(id)) nextSet.add(id); });
             combinedSet = nextSet;
           }
         }
-
         const finalIds = combinedSet || new Set();
         const lowQ = q.toLowerCase();
-
-        const scoredDishes = DISHES
-          .filter(d => finalIds.has(d.id))
-          .map(d => {
-            const rest = RESTAURANTS.find(r => r.id === d.restId);
-            let score = 1;
-            if (d.name.toLowerCase().includes(lowQ)) score += 10;
-            else if (d.cat.toLowerCase().includes(lowQ)) score += 6;
-            else if (rest && rest.name.toLowerCase().includes(lowQ)) score += 4;
-            return { dish: d, rest, score };
-          })
-          .sort((a, b) => b.score - a.score);
-
+        const scoredDishes = DISHES.filter(d => finalIds.has(d.id)).map(d => {
+          const rest = RESTAURANTS.find(r => r.id === d.restId);
+          let score = 1;
+          if (d.name.toLowerCase().includes(lowQ)) score += 10;
+          else if (d.cat.toLowerCase().includes(lowQ)) score += 6;
+          else if (rest && rest.name.toLowerCase().includes(lowQ)) score += 4;
+          return { dish: d, rest, score };
+        }).sort((a, b) => b.score - a.score);
         return { matchedDishIds: finalIds, usedFuzzy, scoredDishes };
       },
-
       updateCart(dish, delta) {
         let curr = this.cartHead, prev = null;
         while (curr) {
           if (curr.id === dish.id) {
             curr.qty += delta;
-            if (curr.qty <= 0) {
-              if (prev) prev.next = curr.next;
-              else this.cartHead = curr.next;
-            }
+            if (curr.qty <= 0) { if (prev) prev.next = curr.next; else this.cartHead = curr.next; }
             return;
           }
           prev = curr; curr = curr.next;
         }
-        if (delta > 0) {
-          this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead, srcNode: dish.srcNode };
-        }
+        if (delta > 0) this.cartHead = { id: dish.id, name: dish.name, price: dish.price, qty: delta, next: this.cartHead, srcNode: dish.srcNode };
       },
-
-      getCartArray() {
-        const out = [];
-        for (let c = this.cartHead; c; c = c.next) out.push(c);
-        return out;
-      },
-
+      getCartArray() { const out = []; for (let c = this.cartHead; c; c = c.next) out.push(c); return out; },
       dijkstra(src, dest = 5) {
         const n = this.graphNodes.length;
         const dist = Array(n).fill(Infinity), parent = Array(n).fill(-1), vis = Array(n).fill(false);
@@ -1248,7 +1118,6 @@
         for (let at = dest; at !== -1; at = parent[at]) path.push(this.graphNodes[at]);
         return { km: dist[dest], path: path.reverse() };
       },
-
       checkout(srcNode, discount) {
         const items = this.getCartArray();
         const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
@@ -1258,11 +1127,9 @@
         const oid = `ZWG-DEL-${++this.orderSeq}`;
         this.queue.push({ oid, total });
         this.cartHead = null;
-
         this.riders.sort((a, b) => a.dist - b.dist);
         const rider = { ...this.riders[0] };
         this.riders[0].dist += 1.6;
-
         const route = this.dijkstra(srcNode, 5);
         return { oid, sub, discount, deliveryFee, gst, total, queuePos: this.queue.length, rider, route };
       }
@@ -1276,96 +1143,95 @@
       document.getElementById('themeBtn').textContent = ui.dark ? '☀️ Light' : '🌙 Dark';
       WeatherEngine.applyVisuals();
     }
-
     function filterArea(area, btn) {
       ui.area = area;
       document.querySelectorAll('#areaToolbar .chip[data-area]').forEach(c => c.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      else {
-        const target = document.querySelector(`#areaToolbar .chip[data-area="${area}"]`);
-        if (target) target.classList.add('active');
-      }
+      else { const target = document.querySelector(`#areaToolbar .chip[data-area="${area}"]`); if (target) target.classList.add('active'); }
       render();
     }
-
     function resetAllFilters() {
-      ui.veg = false;
-      ui.healthy = false;
-      ui.area = 'ALL';
+      ui.veg = false; ui.healthy = false; ui.area = 'ALL';
       document.getElementById('vegBtn').classList.remove('veg-on');
       document.getElementById('healthyBtn').classList.remove('healthy-on');
       filterArea('ALL');
+    }
+
+    function openRestaurantMenu(restId) {
+      const rest = RESTAURANTS.find(r => r.id === restId);
+      if (!rest) return;
+      const items = DISHES.filter(d => {
+        if (d.restId !== rest.id) return false;
+        if (ui.veg && !d.veg) return false;
+        if (ui.healthy && !d.healthy) return false;
+        return true;
+      });
+      const weatherExtraEta = (WeatherEngine.mode === 'rain' || WeatherEngine.mode === 'storm') ? 5 : 0;
+
+      document.getElementById('menuModalContent').innerHTML = `
+        <div class="menu-hero-banner">
+          <img src="${rest.img}" alt="${rest.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 style="font-family:'Fraunces',Georgia,serif;font-size:1.35rem;">${rest.name}</h2>
+              <span class="rating">★ ${rest.rating.toFixed(1)}</span>
+              ${rest.pureVeg ? '<span class="pure-veg-badge">🟢 100% PURE VEG</span>' : ''}
+            </div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">${rest.cuisine}</div>
+            <div style="font-size:0.8rem;font-weight:700;margin-top:4px;">📍 ${rest.location} • ⚡ ${rest.eta + weatherExtraEta} mins • ${items.length} Menu Items</div>
+          </div>
+        </div>
+        <div>
+          ${items.map(d => `
+            <div class="dish-row">
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;">
+                  <span class="dot ${d.veg ? '' : 'nonveg'}"></span>${d.name}
+                </div>
+                <div style="font-size:0.82rem;margin-top:3px;">
+                  <strong>₹${d.price}</strong>
+                  ${d.healthy ? `<span class="tag-healthy">🥗 ${d.cal} kcal</span>` : `<span style="color:var(--muted);margin-left:6px;">${d.cal} kcal</span>`}
+                </div>
+              </div>
+              <button class="btn-add" type="button" onclick="addDish(${d.id}, 1)">+ ADD</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openModal('menuModal');
     }
 
     function updateDropdown() {
       const dd = document.getElementById('searchDropdown');
       const q = ui.query.trim();
       if (!q) { dd.style.display = 'none'; return; }
-
       const { scoredDishes, usedFuzzy } = DsaBridge.searchSmart(q);
       const matchedRestIds = new Set(scoredDishes.map(x => x.rest.id));
-      const matchedRests = RESTAURANTS.filter(r => matchedRestIds.has(r.id));
+      const matchedRests = RESTAURANTS.filter(r => matchedRestIds.has(r.id) && (!ui.veg || r.pureVeg));
 
-      if (!scoredDishes.length) {
-        dd.innerHTML = `<div style="padding:14px;font-size:0.86rem;color:var(--muted);">No matches for "<strong>${q}</strong>". Try Burger, Pizza, Burger King, Pizza Hut, Biryani, or Dosa.</div>`;
-        dd.style.display = 'block';
-        return;
+      if (!matchedRests.length) {
+        dd.innerHTML = `<div style="padding:14px;font-size:0.86rem;color:var(--muted);">No matches for "<strong>${q}</strong>".</div>`;
+        dd.style.display = 'block'; return;
       }
 
-      let html = '';
-      if (usedFuzzy) {
-        html += `<div style="padding:8px 14px;font-size:0.76rem;background:rgba(245,158,11,0.16);color:var(--ink);">Showing spell-corrected matches for "<strong>${q}</strong>"</div>`;
-      }
-
-      html += `<div class="dd-section-title">Matching Dishes (${scoredDishes.length})</div>`;
-      html += scoredDishes.slice(0, 6).map(({ dish, rest }) => `
-        <div class="dd-item" onclick="selectSuggestion('${dish.name.replace(/'/g, "\\'")}')">
-          <div>
-            <div style="font-weight:700;font-size:0.88rem;">
-              <span class="dot ${dish.veg ? '' : 'nonveg'}"></span>${dish.name}
-            </div>
-            <div style="font-size:0.76rem;color:var(--muted);">at <strong>${rest.name}</strong> • ${rest.area} • ₹${dish.price}</div>
-          </div>
-          <button class="btn-add" type="button" onclick="event.stopPropagation(); addDish(${dish.id}, 1);">+ ADD</button>
-        </div>
-      `).join('');
-
+      let html = usedFuzzy ? `<div style="padding:8px 14px;font-size:0.76rem;background:rgba(245,158,11,0.16);">Showing spell-corrected matches for "<strong>${q}</strong>"</div>` : '';
       html += `<div class="dd-section-title">Restaurants &amp; Chains (${matchedRests.length})</div>`;
       html += matchedRests.map(r => `
-        <div class="dd-item" onclick="selectSuggestion('${r.name.replace(/'/g, "\\'")}')">
+        <div class="dd-item" onclick="hideDropdown(); openRestaurantMenu(${r.id});">
           <div>
-            <div style="font-weight:700;font-size:0.86rem;">🏪 ${r.name}</div>
+            <div style="font-weight:700;font-size:0.88rem;">🏪 ${r.name} ${r.pureVeg ? '<span class="pure-veg-badge">Pure Veg</span>' : ''}</div>
             <div style="font-size:0.75rem;color:var(--muted);">${r.location} • ★ ${r.rating} • ${r.eta} mins</div>
           </div>
-          <span style="font-size:0.75rem;font-weight:700;color:var(--terracotta);">View →</span>
+          <span style="font-size:0.75rem;font-weight:700;color:var(--terracotta);">Menu →</span>
         </div>
       `).join('');
 
-      dd.innerHTML = html;
-      dd.style.display = 'block';
+      dd.innerHTML = html; dd.style.display = 'block';
     }
 
-    function hideDropdown() {
-      const dd = document.getElementById('searchDropdown');
-      if (dd) dd.style.display = 'none';
-    }
-
-    function onSearchFocus() {
-      if (ui.query.trim()) updateDropdown();
-    }
-
-    function selectSuggestion(text) {
-      document.getElementById('searchInput').value = text;
-      ui.query = text;
-      DsaBridge.pushStack(text);
-      hideDropdown();
-      render();
-    }
-
-    document.addEventListener('click', (e) => {
-      const wrap = document.getElementById('searchWrap');
-      if (wrap && !wrap.contains(e.target)) hideDropdown();
-    });
+    function hideDropdown() { const dd = document.getElementById('searchDropdown'); if (dd) dd.style.display = 'none'; }
+    function onSearchFocus() { if (ui.query.trim()) updateDropdown(); }
+    document.addEventListener('click', (e) => { const wrap = document.getElementById('searchWrap'); if (wrap && !wrap.contains(e.target)) hideDropdown(); });
 
     function render() {
       const hasQuery = ui.query.trim().length > 0;
@@ -1374,28 +1240,32 @@
       document.getElementById('stackChips').innerHTML = DsaBridge.stack
         .map(s => `<button class="chip" type="button" onclick="quickSearch('${s}')">${s}</button>`).join('');
 
-      const filteredRest = RESTAURANTS.filter(r => ui.area === 'ALL' || r.area === ui.area);
+      const filteredRest = RESTAURANTS.filter(r => {
+        if (ui.area !== 'ALL' && r.area !== ui.area) return false;
+        if (ui.veg && !r.pureVeg) return false; // Strictly Pure Veg restaurants
+        return true;
+      });
+
       const sorted = [...filteredRest].sort((a, b) => ui.sort === 'eta' ? a.eta - b.eta : b.rating - a.rating);
       const grid = document.getElementById('restaurantGrid');
-
       let matchingRestaurantsCount = 0;
 
       const cardsHtml = sorted.map(r => {
-        const menu = DISHES.filter(d => {
+        const restMenu = DISHES.filter(d => {
           if (d.restId !== r.id) return false;
-          if (ui.veg && !d.veg) return false;
           if (ui.healthy && !d.healthy) return false;
           if (hasQuery && !matchedDishIds.has(d.id)) return false;
           return true;
         });
 
-        if (!menu.length) return '';
+        if (hasQuery && !restMenu.length) return '';
         matchingRestaurantsCount++;
 
+        const totalMenuCount = DISHES.filter(d => d.restId === r.id).length;
         const weatherExtraEta = (WeatherEngine.mode === 'rain' || WeatherEngine.mode === 'storm') ? 5 : 0;
 
         return `
-          <article class="card">
+          <article class="card" onclick="openRestaurantMenu(${r.id})">
             <div class="cover">
               <img src="${r.img}" alt="${r.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
               <div class="scrim">
@@ -1404,25 +1274,21 @@
               </div>
             </div>
             <div class="card-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <h3 style="font-size:1.1rem;font-weight:800;">${r.name}</h3>
-                <span class="rating">★ ${r.rating.toFixed(1)}</span>
-              </div>
-              <div style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">${r.cuisine} • 📍 ${r.location}</div>
-              ${menu.map(d => `
-                <div class="dish-row ${hasQuery ? 'match-highlight' : ''}">
-                  <div>
-                    <div style="font-weight:700;font-size:0.9rem;">
-                      <span class="dot ${d.veg ? '' : 'nonveg'}"></span>${d.name}
-                    </div>
-                    <div style="font-size:0.82rem;margin-top:3px;">
-                      <strong>₹${d.price}</strong>
-                      ${d.healthy ? `<span class="tag-healthy">🥗 ${d.cal} kcal</span>` : ''}
-                    </div>
-                  </div>
-                  <button class="btn-add" type="button" onclick="addDish(${d.id}, 1)">+ ADD</button>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h3 style="font-size:1.1rem;font-weight:800;">${r.name}</h3>
+                  <span class="rating">★ ${r.rating.toFixed(1)}</span>
                 </div>
-              `).join('')}
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  ${r.pureVeg ? '<span class="pure-veg-badge">🟢 100% Pure Veg</span>' : ''}
+                  <span style="font-size:0.78rem;color:var(--muted);">📍 ${r.location}</span>
+                </div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">${r.cuisine}</div>
+              </div>
+              <div class="card-footer-cta">
+                <span>📋 View Menu (${totalMenuCount} items)</span>
+                <span>Open →</span>
+              </div>
             </div>
           </article>
         `;
@@ -1432,12 +1298,13 @@
       const resetHint = document.getElementById('resetFilterHintBtn');
       const hasExtraFilters = ui.veg || ui.healthy || ui.area !== 'ALL';
 
-      if (hasQuery) {
+      if (hasQuery || ui.veg) {
         searchBanner.style.display = 'flex';
         resetHint.style.display = (hasExtraFilters && matchingRestaurantsCount === 0) ? 'inline-block' : 'none';
+        const vegNote = ui.veg ? ' • <strong>100% Pure Veg Only</strong>' : '';
         document.getElementById('searchBannerText').innerHTML = matchingRestaurantsCount > 0
-          ? `🔍 Showing <strong>${matchingRestaurantsCount}</strong> partner restaurant(s) for <strong>"${ui.query.trim()}"</strong> ${usedFuzzy ? '• Fuzzy Match' : '• Instant Match'}`
-          : `No restaurants match <strong>"${ui.query.trim()}"</strong>${hasExtraFilters ? ' under current locality/dietary filters' : ''}.`;
+          ? `Showing <strong>${matchingRestaurantsCount}</strong> restaurant(s)${hasQuery ? ` for <strong>"${ui.query.trim()}"</strong>` : ''}${vegNote} ${usedFuzzy ? '• Fuzzy Match' : ''}`
+          : `No restaurants match${hasQuery ? ` <strong>"${ui.query.trim()}"</strong>` : ''} under current filters.`;
       } else {
         searchBanner.style.display = 'none';
       }
@@ -1445,50 +1312,25 @@
       grid.innerHTML = cardsHtml || `
         <div style="grid-column:1/-1;text-align:center;padding:44px;background:var(--surface);border-radius:22px;border:1px solid var(--border);">
           <div style="font-size:2rem;margin-bottom:8px;">🍽️</div>
-          <h3>No matching items found</h3>
+          <h3>No matching restaurants found</h3>
           <p style="color:var(--muted);margin:6px 0 16px;">Reset active filters or explore all New Delhi restaurants.</p>
           <button class="btn-primary" type="button" onclick="resetAllFilters(); clearSearch();">View All Restaurants</button>
         </div>
       `;
     }
 
-    function onSearchInput() {
-      ui.query = document.getElementById('searchInput').value;
-      updateDropdown();
-      render();
-    }
-
-    function commitSearchToStack() {
-      if (ui.query.trim()) {
-        DsaBridge.pushStack(ui.query.trim());
-        render();
-      }
-    }
-
+    function onSearchInput() { ui.query = document.getElementById('searchInput').value; updateDropdown(); render(); }
+    function commitSearchToStack() { if (ui.query.trim()) { DsaBridge.pushStack(ui.query.trim()); render(); } }
     function quickSearch(term) {
-      ui.veg = false;
-      ui.healthy = false;
-      ui.area = 'ALL';
-      document.getElementById('vegBtn').classList.remove('veg-on');
+      ui.healthy = false; ui.area = 'ALL';
       document.getElementById('healthyBtn').classList.remove('healthy-on');
       document.querySelectorAll('#areaToolbar .chip[data-area]').forEach(c => c.classList.remove('active'));
       const allBtn = document.querySelector('#areaToolbar .chip[data-area="ALL"]');
       if (allBtn) allBtn.classList.add('active');
-
-      document.getElementById('searchInput').value = term;
-      ui.query = term;
-      DsaBridge.pushStack(term);
-      hideDropdown();
-      render();
+      document.getElementById('searchInput').value = term; ui.query = term;
+      DsaBridge.pushStack(term); hideDropdown(); render();
     }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      ui.query = '';
-      hideDropdown();
-      render();
-    }
-
+    function clearSearch() { document.getElementById('searchInput').value = ''; ui.query = ''; hideDropdown(); render(); }
     function toggleVeg() { ui.veg = !ui.veg; document.getElementById('vegBtn').classList.toggle('veg-on', ui.veg); render(); }
     function toggleHealthy() { ui.healthy = !ui.healthy; document.getElementById('healthyBtn').classList.toggle('healthy-on', ui.healthy); render(); }
     function setSort(mode) {
@@ -1537,7 +1379,6 @@
       const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
       const promo = document.getElementById('promoCode').value.trim().toUpperCase();
       const disc = promo === 'ZWIGATO50' ? Math.min(100, Math.floor(sub / 2)) : 0;
-
       const res = DsaBridge.checkout(srcNode, disc);
       refreshCartUI();
 
@@ -1547,13 +1388,11 @@
             <span style="color:var(--coriander);font-weight:800;">✅ Order Confirmed • #${res.oid}</span>
             <span style="font-size:0.76rem;font-weight:700;color:var(--muted);">Queue #${res.queuePos}</span>
           </div>
-
           <div class="status-steps">
             <div class="status-step">1. Order Placed</div>
             <div class="status-step">2. Rider Assigned</div>
             <div class="status-step">3. En Route (${res.route.km} km)</div>
           </div>
-
           <table class="bill-table">
             <tr><td style="color:var(--muted);">Item Subtotal</td><td>₹${res.sub}</td></tr>
             ${res.discount > 0 ? `<tr><td style="color:var(--coriander);">Promo Discount (ZWIGATO50)</td><td style="color:var(--coriander);">− ₹${res.discount}</td></tr>` : ''}
@@ -1561,7 +1400,6 @@
             <tr><td style="color:var(--muted);">Taxes &amp; Packaging (5%)</td><td>₹${res.gst}</td></tr>
             <tr class="bill-total"><td>Grand Total Paid</td><td>₹${res.total}</td></tr>
           </table>
-
           <div style="font-size:0.84rem;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
             <strong>Delivery Partner:</strong> 🛵 ${res.rider.name} • ${res.rider.vehicle} (${res.rider.plate})
           </div>
